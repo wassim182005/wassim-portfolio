@@ -1,5 +1,9 @@
 # Belguenbour Mohamed Wassim: a frontier picture in six chapters
 
+**See it live: https://wassim-belguenbour.vercel.app/**
+
+[![Belguenbour Mohamed Wassim, AI engineering student, Algiers, beside a wanted poster on a plank wall in the desert](public/og.jpg)](https://wassim-belguenbour.vercel.app/)
+
 A cinematic, Western-inspired portfolio. The visitor rides through one day in the Algerian Sahara, from first light to a campfire at night, while the story of an AI engineering student is told along the road: a wanted poster on a noticeboard, a lit "1st" standing in an oasis at sunset, a "2nd" in the sand, a telegram form by the fire.
 
 Two pages: the ride (`index.html`) and a one-page printable résumé (`ledger.html`). Both are static, both read fully without JavaScript, and neither uses a paid service.
@@ -17,7 +21,7 @@ Node 22.19 or newer. Vercel builds with its newest long-term version, 26 at pres
 
 ## Publish it
 
-The site lives at **https://wassim-belguenbour.vercel.app/**, on Vercel's free plan. Every push to `main` of the private GitHub repository is built and published by itself:
+The site runs on Vercel's free plan. Every push to `main` of this repository is built and published by itself:
 
 ```bash
 npm test                      # build it, then every check
@@ -43,7 +47,7 @@ This fills in the canonical links, the sharing picture, the structured data, `si
 
 ### What stays out of the repository
 
-- **The original CV.** The French CV in `public/cv/` is the original without the phone number: it was taken out of the file, not covered up. When the CV changes, export it without the number. `npm run test:unit` refuses a CV or a page with a phone number in it.
+- **The original CV.** `public/cv/` holds a public copy without a phone number. A new version has to be exported without one as well: `npm run test:unit` refuses a CV or a page with a phone number in it.
 - **The photograph** the poster's portrait was engraved from.
 - **The originals of the scans.** `node tools/polyhaven.mjs` downloads them again.
 - **Results** of tests and measurements.
@@ -54,7 +58,7 @@ Every claim lives in `src/content/facts.ts`, and each one traces to a source lis
 
 Rules the text follows:
 
-- Team results belong to team BlackWater. Wassim's own part is stated separately, in the words he confirmed.
+- Team results belong to team BlackWater. Wassim's own part is stated separately, as confirmed.
 - Overall rankings are never mixed with rankings in a single challenge.
 - Anything simulated says so in the figure itself. The Rescue Run demonstration, for example, is a teaching model, not the competition solution.
 
