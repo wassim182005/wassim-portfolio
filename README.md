@@ -128,7 +128,9 @@ npm run test:lighthouse   # separate: it needs the machine to itself
 
 They run against the production build, in the installed Chrome. `npm test` starts and stops its own server; a single suite from the table needs `npm run preview` running beside it (except `test:unit`).
 
-The behaviour tests also run in Firefox and in WebKit, the engine of Safari: set `ENGINE=firefox` or `ENGINE=webkit` before `npm run test:regression`, after `npx playwright install firefox webkit`. A few checks are smaller there: WebKit's test build has no sound, no mail program and a Tab key that passes over links, and pictures per second and draw calls are judged in Chrome alone.
+**Never point them at the published address.** They open the site hundreds of times within minutes. To Vercel that looks like an attack, and for a while it puts a security check in front of the site.
+
+The behaviour tests also run in Firefox and in WebKit, the engine of Safari: set `ENGINE=firefox` or `ENGINE=webkit` before `npm run test:regression`, after `npx playwright install firefox webkit`. A few checks are smaller there: WebKit's test build has no sound, no mail program, no AVIF pictures (its landscape goes without the scans) and a Tab key that passes over links, and pictures per second and draw calls are judged in Chrome alone.
 
 | Suite | What it checks |
 |---|---|
