@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en" class="is-still">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Belguenbour Mohamed Wassim, AI engineering student in Algiers</title>
+  <meta name="description" content="AI engineering student at ESI Algiers. Co-deployed a 122B-parameter LLM on 4 × H200 at Sonatrach. With team BlackWater: 1st at HAICK 2026, 2nd at EXAI 2026.">
+  <meta name="theme-color" content="#0b0a12">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <!-- 'js' styles assume the bundle will run. If it fails to load or throws while starting, take the class back
+       so the plain page returns: chapter strip, visible headings, every card note. -->
+  <script>
+    (function (r) {
+      r.className += ' js';
+      /* the first picture is the opening alone; the band gets its words in the next one (chapters.css, main.ts) */
+      if (window.requestAnimationFrame) requestAnimationFrame(function () { setTimeout(function () { if (!r.hasAttribute('data-painted')) r.setAttribute('data-painted', 'first'); }); });
+      function plain() {
+        if (r.hasAttribute('data-ready') || !r.classList.contains('js')) return;
+        r.classList.remove('js');
+        document.querySelectorAll('noscript[data-telegram]').forEach(function (n) { n.outerHTML = n.textContent; });
+      }
+      addEventListener('error', function (e) { if (!e.target || e.target === window || e.target.tagName === 'SCRIPT') plain(); }, true);
+      addEventListener('load', function () { setTimeout(plain, 2500); });
+    })(document.documentElement);
+  </script>
+  <meta property="og:type" content="profile">
+  <meta property="og:site_name" content="Belguenbour Mohamed Wassim">
+  <meta property="og:locale" content="en_GB">
+  <meta property="og:title" content="Belguenbour Mohamed Wassim, AI engineering student in Algiers">
+  <meta property="og:description" content="A frontier picture in six chapters: LLM infrastructure at Sonatrach, 1st at HAICK 2026, 2nd at EXAI 2026.">
+  <meta property="og:image" content="og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="A wanted poster of Belguenbour Mohamed Wassim nailed to a noticeboard in the desert, with the name in large letters beside it.">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Belguenbour Mohamed Wassim",
+    "jobTitle": "AI engineering student",
+    "email": "mailto:nw_belguenbour@esi.dz",
+    "address": { "@type": "PostalAddress", "addressLocality": "Algiers", "addressCountry": "DZ" },
+    "affiliation": { "@type": "CollegeOrUniversity", "name": "École nationale Supérieure d'Informatique (ESI)" },
+    "award": ["1st of 11 teams, HAICK 2026 (team BlackWater)", "2nd of 22 teams, EXAI 2026 (team BlackWater)"],
+    "knowsLanguage": ["ar", "fr", "en"],
+    "sameAs": ["https://github.com/wassim182005", "https://www.linkedin.com/in/belguenbour-mohamed-wassim-4bbb1a303/"]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip" href="#chapter-1">Skip to the story</a>
+
+  <!-- the opening, as a still: first paint, and the landscape itself where WebGL is not available (src/ui/stills.ts) -->
+  <div class="backdrop" aria-hidden="true">
+    <picture>
+      <source media="(min-width: 600px) and (max-aspect-ratio: 1)" type="image/avif" srcset="/src/assets/stills/mid-0.avif"><source media="(min-width: 600px) and (max-aspect-ratio: 1)" type="image/webp" srcset="/src/assets/stills/mid-0.webp">
+      <source media="(max-aspect-ratio: 3/4)" type="image/avif" srcset="/src/assets/stills/tall-0.avif"><source media="(max-aspect-ratio: 3/4)" type="image/webp" srcset="/src/assets/stills/tall-0.webp">
+      <source type="image/avif" srcset="/src/assets/stills/wide-0.avif"><img class="still" src="/src/assets/stills/wide-0.webp" alt="" fetchpriority="high">
+    </picture>
+  </div>
+  <canvas class="world" aria-hidden="true"></canvas>
+
+  <header class="band band--top">
+    <a class="wordmark" href="#prologue">Wassim<span class="visually-hidden">, back to the opening</span></a>
+    <p class="chapters__now" aria-hidden="true"></p>
+    <nav class="chapters" aria-label="Chapters">
+      <button class="chapters__toggle" type="button" aria-expanded="false" aria-controls="chapter-list">Chapters</button>
+      <ol class="chapters__list" id="chapter-list">
+        <li><a href="#brief"><span class="chapters__n">30″</span><span class="chapters__t">The 30-second version</span></a></li>
+        <li><a href="#chapter-1"><span class="chapters__n">I</span><span class="chapters__t">The wanted man</span></a></li>
+        <li><a href="#chapter-2"><span class="chapters__n">II</span><span class="chapters__t">Tracks in the sand</span></a></li>
+        <li><a href="#chapter-3"><span class="chapters__n">III</span><span class="chapters__t">The engine house</span></a></li>
+        <li><a href="#chapter-4"><span class="chapters__n">IV</span><span class="chapters__t">The Boumerdès job</span></a></li>
+        <li><a href="#chapter-5"><span class="chapters__n">V</span><span class="chapters__t">Sundown at Oued Smar</span></a></li>
+        <li><a href="#chapter-6"><span class="chapters__n">VI</span><span class="chapters__t">The saddlebag</span></a></li>
+        <li><a href="#epilogue"><span class="chapters__n">Ep.</span><span class="chapters__t">Send word: contact</span></a></li>
+        <li class="chapters__extra"><button class="sound" type="button" data-sound aria-pressed="false"><span class="sound__icon" aria-hidden="true"></span><span class="sound__label">Sound off</span></button></li>
+        <li class="chapters__extra"><button class="sound" type="button" data-picture aria-expanded="false" aria-controls="picture"><svg class="scenery" viewBox="0 0 24 18" aria-hidden="true"><path d="M1 16.500c4-6 7-6 10.500-1.500C14.500 9.500 19 9 23 13v3.500z"/><circle cx="16" cy="5" r="3.200"/></svg><span>Landscape</span></button></li>
+      </ol>
+    </nav>
+    <div class="dial" aria-hidden="true">
+      <svg viewBox="0 0 64 36"><path class="dial__arc" d="M4 32a28 28 0 0 1 56 0"/><path class="dial__ground" d="M0 32.5h64"/><circle class="dial__sun" cx="4" cy="32" r="3.4"/></svg>
+    </div>
+    <div class="band__tools">
+      <a class="band__link" href="./ledger.html">Résumé</a>
+      <a class="band__link band__link--sun" href="#epilogue">Contact</a>
+      <button class="sound sound--band" type="button" data-sound aria-pressed="false"><span class="sound__icon" aria-hidden="true"></span><span class="sound__label">Sound off</span></button>
+      <button class="sound sound--band sound--picture" type="button" data-picture aria-expanded="false" aria-controls="picture"><svg class="scenery" viewBox="0 0 24 18" aria-hidden="true"><path d="M1 16.500c4-6 7-6 10.500-1.500C14.500 9.500 19 9 23 13v3.500z"/><circle cx="16" cy="5" r="3.200"/></svg><span class="tag">Landscape</span></button>
+    </div>
+    <!-- how the landscape is shown (src/ui/picture.ts) -->
+    <div class="picture" id="picture" role="dialog" aria-labelledby="picture-h" hidden>
+      <p class="picture__title" id="picture-h">Landscape</p>
+      <fieldset>
+        <legend class="visually-hidden">How the landscape is shown</legend>
+        <label><input type="radio" name="landscape" value="auto" checked><b>Automatic</b><span>Suits the picture to this device</span></label>
+        <label><input type="radio" name="landscape" value="full"><b>Full cinematic</b><span>The live landscape, as rich as this device can show it</span></label>
+        <label><input type="radio" name="landscape" value="light"><b>Lightweight</b><span>Still pictures, with less data and less battery</span></label>
+      </fieldset>
+      <p class="picture__now" role="status"></p>
+      <button class="picture__close" type="button">Close</button>
+    </div>
+  </header>
+
+  <main id="main">
+    <!--@main-->
+  </main>
+
+  <footer class="credits" aria-label="Credits">
+    <!--@credits-->
+  </footer>
+
+  <div class="band band--bottom" aria-hidden="true"><p class="subtitle"></p></div>
+
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>

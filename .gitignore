@@ -1,0 +1,38 @@
+# installed and built
+node_modules/
+dist/
+.vercel/
+.vite/
+.vitest/
+.venv/
+__pycache__/
+*.tsbuildinfo
+
+# results of tests and measurements, pictures for comparison
+tests/out/
+tests/review/
+.baseline/
+
+# originals and private papers; the site uses only what was made from them
+assets-src/
+/*.pdf
+/Prompt.txt
+
+# settings and secrets of one computer
+.env
+.env.*
+*.local
+*.pem
+*.key
+.claude/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# leftovers
+/NVIDIA Corporation/
+*.log
+*.tmp
+.edit.py

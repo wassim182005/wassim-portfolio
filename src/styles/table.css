@@ -1,0 +1,172 @@
+/* ------------------------------------------------------------------ */
+/* Chapters IV and V: the result, standing in the desert; then the     */
+/* table where it was played.                                          */
+/* ------------------------------------------------------------------ */
+/* below the title the landscape is alone for as long as the camera needs to reach the sign */
+.chapter--heist .chapter__card, .chapter--showdown .chapter__card { margin-bottom: clamp(60px, 40vh, 460px); }
+
+/* A held shot: the page stops on it while the camera walks up to the sign. The result is written out in words, whatever
+   the picture is doing; the lettering beside it is decoration, and its box tells the camera where the real one must stand. */
+.beat { height: 140svh; margin: 0 calc(var(--gutter) * -1); overflow-x: clip; } .beat--first { height: 150svh; }
+.beat__pin { position: sticky; isolation: isolate; top: 0; height: 100svh; display: grid; padding: calc(var(--band) + 3vh) var(--gutter); }
+.beat__sign { position: relative; height: var(--h); font-family: var(--font-display); font-weight: 400; text-transform: uppercase; }
+.beat__sign span { position: relative; z-index: -2; display: grid; place-items: center; width: 100%; height: 100%; font-size: calc(var(--h) * 1.36); line-height: 1; color: var(--bone); transition: opacity .6s;
+  text-shadow: 1px 1px 0 #cdb58c, 2px 2px 0 #bfa67c, 3px 3px 0 #a98f66, 4px 4px 0 #8d7450, 5px 5px 0 #6f583a, 6px 6px 0 #574228; }
+/* over a still: a graduated filter across the whole shot, so the number stands clear and no edge shows */
+.beat__pin::before { content: ""; position: absolute; z-index: -3; inset: -14svh 0 -6svh; pointer-events: none; background: linear-gradient(rgba(20, 11, 7, 0), rgba(20, 11, 7, .28) 16%, rgba(20, 11, 7, .5) 34%, rgba(20, 11, 7, .5) 64%, rgba(20, 11, 7, .26) 84%, rgba(20, 11, 7, 0)); transition: opacity .8s, visibility 0s .8s; }
+:is(html.world-live .beat, .has-pic) .beat__pin::before { opacity: 0; visibility: hidden; }
+:is(html.world-live .beat, .has-pic) .beat__sign span { opacity: 0; visibility: hidden; }
+/* Without a live landscape the sign stands in a picture of it (tools/stills.mjs). There its centre is --cx, --cy and its height --s
+   of the picture's, so the picture is laid with the sign on this box; its edges melt into the still behind the page. */
+.beat__pic { --s: .36; --cx: 30%; --cy: 48%; position: absolute; z-index: -1; left: 50%; top: 50%; height: calc(var(--h) / var(--s)); aspect-ratio: 16 / 9; translate: calc(var(--cx) * -1) calc(var(--cy) * -1); pointer-events: none;
+  -webkit-mask: linear-gradient(transparent, #000 10%, #000 90%, transparent), linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); -webkit-mask-composite: source-in; mask: linear-gradient(transparent, #000 10%, #000 90%, transparent), linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); mask-composite: intersect; }
+.beat--first .beat__pic { --cx: 50%; --cy: 40%; }
+.beat__pic img { width: 100%; height: 100%; max-width: none; } .js .beat__pic img { opacity: 0; transition: opacity .7s; } .js .has-pic .beat__pic img { opacity: 1; }
+html.world-live .beat__pic { opacity: 0; display: none; transition: opacity .8s, display .8s allow-discrete; }
+:is(.chapter--heist, .chapter--showdown) > .chapter__card { z-index: 1; }
+.beat__big { font-family: var(--font-display); font-weight: 400; font-size: var(--d-6); line-height: .88; letter-spacing: .005em; margin-bottom: 14px; text-wrap: balance; }
+.beat__say p:not(.beat__big) { font-size: clamp(1.06rem, 1.45vw, 1.35rem); line-height: 1.45; } .beat__say strong { font-weight: var(--strong); } .beat__say a { text-underline-offset: .2em; text-decoration-thickness: 1px; } .beat__say a:hover { text-decoration-thickness: 2px; }
+.beat--second .beat__sign { --h: min(43svh, 26vw); aspect-ratio: 1.68; }
+.beat--second .beat__pin { grid-template-columns: auto minmax(min(300px, 38vw), 31em); justify-content: space-between; align-items: center; column-gap: clamp(24px, 5vw, 90px); padding-left: max(var(--gutter), 8vw); }
+.beat--second .beat__sign { margin-bottom: 4svh; }          /* not translate: that would lift the picture over the shades of the words */
+.beat--first .beat__sign { --h: min(43svh, 40vw); aspect-ratio: 1.49; grid-area: 1 / 1 / 2 / 3; justify-self: center; margin-top: 7svh; }
+.beat--first .beat__pin { grid-template: 1fr auto / minmax(0, 1fr) minmax(0, 1fr); column-gap: clamp(28px, 6vw, 96px); }
+.beat--first .beat__say { grid-row: 2; max-width: 25em; align-self: end; } .beat--first .beat__say--r { justify-self: end; }
+/* how close it was: both scores at their true length, out of 100 */
+.margin { margin-top: 22px; } .margin dl { display: grid; gap: 7px; } .margin dl div { display: grid; grid-template-columns: 6.4em minmax(0, 1fr) 3.4em; align-items: center; gap: 10px; font-size: var(--fs-s); line-height: 1.2; }
+.margin dl div::before { content: ""; grid-area: 1 / 2; height: 9px; width: var(--v); background: #dfe4e8; } .margin dt { grid-area: 1 / 1; } .margin dd { grid-area: 1 / 3; font-weight: var(--strong); font-variant-numeric: lining-nums tabular-nums; }
+.margin .is-us { font-weight: var(--strong); } .margin .is-us::before { background: var(--ember-2); }
+.margin figcaption { margin-top: 10px; font-size: var(--fs-s); line-height: 1.4; } .margin figcaption b { font-weight: var(--strong); }
+/* nothing moves, so nothing is held: the result is simply there */
+html.is-still .beat { height: auto; } html.is-still .beat__pin { position: relative; height: auto; min-height: 100svh; }
+html.is-still :is(.chapter--heist, .chapter--showdown) .chapter__card { margin-bottom: clamp(24px, 6vh, 64px); }
+
+/* ---------------- the table ---------------- */
+.felt {
+  position: relative; display: grid; grid-template-columns: minmax(0, 1.16fr) minmax(0, 1fr); gap: clamp(20px, 2.4vw, 36px); max-width: 1260px; margin: clamp(20px, 6vh, 60px) 16px 0; padding: clamp(22px, 3vw, 44px);
+  border-radius: 34px; color: var(--bone); background: radial-gradient(80% 90% at 50% 20%, var(--cloth-lit), transparent 74%), var(--weave), linear-gradient(180deg, var(--cloth), var(--cloth-2));
+  box-shadow: inset 0 0 70px rgba(0, 0, 0, .5), inset 0 3px 9px rgba(0, 0, 0, .7), 0 0 0 3px #1a0f08, 0 0 0 17px #54331d, 0 0 0 18px #7c5130, 0 0 0 20px #1a0f08, 0 44px 60px -18px rgba(18, 6, 0, .85);
+  --weave: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='w' x='0' y='0' width='100%' height='100%'><feTurbulence type='fractalNoise' baseFrequency='1.1 .9' numOctaves='2' seed='11' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .5 -.14'/></filter><rect width='100%' height='100%' filter='url(%23w)'/></svg>");
+}
+.felt--day { --cloth: #22513a; --cloth-2: #143224; --cloth-lit: rgba(134, 186, 130, .34); }
+.felt--night { --cloth: #5c1a16; --cloth-2: #2f0c0b; --cloth-lit: rgba(232, 120, 62, .3); }
+.key, .felt__title, .felt__call, .felt__sources { grid-column: 1 / -1; }
+.felt__title { font-family: var(--font-display); font-weight: 400; font-size: var(--d-4); line-height: .92; letter-spacing: .008em; margin-bottom: -6px; }
+.key { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 28px; font-size: var(--fs-m); }
+.key li { display: flex; align-items: center; gap: 10px; } .key__pick { margin-left: auto; font-style: italic; }
+.key__ace { flex: none; display: grid; place-items: center; width: 25px; height: 34px; border-radius: 4px; background: #fbf5e7; color: #1c1612; font-weight: var(--strong); font-size: var(--fs-b); }
+.seal { flex: none; display: grid; place-items: center; width: 27px; height: 27px; border-radius: 50%; font: var(--strong) var(--fs-s)/1 var(--font-text); color: #fff4e6; background: radial-gradient(circle at 35% 28%, #bd4537, #8d2519 58%, #611409); box-shadow: inset 0 0 0 2px rgba(255, 200, 180, .16), 0 1px 3px rgba(0, 0, 0, .5); }
+
+.hand { display: contents; }
+.hand__cards { position: relative; grid-column: 1 / -1; display: flex; justify-content: center; gap: clamp(10px, 1.5vw, 22px); padding: 14px 0 6px; }
+.card { position: relative; flex: 1 1 0; max-width: 142px; padding: 0 0 4px; border: 0; background: none; color: var(--bone); text-align: center; transform: translateY(var(--lift, 0)) rotate(var(--tilt, 0deg)); transition: transform .4s var(--ease-out); }
+.felt--night .card { max-width: 158px; }
+.card:nth-child(3n + 1) { --tilt: -1.4deg; } .card:nth-child(3n + 2) { --tilt: .8deg; } .card:nth-child(4n) { --tilt: 1.6deg; }
+.card:hover { --lift: -8px; } .card[aria-selected="true"] { --lift: -12px; --tilt: 0deg; }
+.card__face { position: relative; display: block; aspect-ratio: 5 / 7; margin-bottom: 12px; border-radius: 9px; color: #1c1612; background: radial-gradient(120% 90% at 30% 10%, #fffaf0, #f4ead2 70%, #e8d9b8); box-shadow: inset 0 0 0 1px #b9a786, 0 1px 0 #fff inset, 0 3px 0 -1px #cbb98f, 0 14px 16px -8px rgba(0, 0, 0, .75); transition: box-shadow .3s; }
+.card[aria-selected="true"] .card__face { box-shadow: inset 0 0 0 1px #b9a786, 0 0 0 4px var(--ember-2), 0 22px 24px -10px rgba(0, 0, 0, .8); }
+.card:focus-visible { box-shadow: none; } .card:focus-visible .card__face { box-shadow: 0 0 0 3px #1a0f08, 0 0 0 7px #fff; }
+.card--red { color: #a8261a; }
+.card__corner { position: absolute; display: flex; flex-direction: column; align-items: center; width: 1.3em; line-height: .9; font-size: clamp(17px, 1.75vw, 25px); }
+.card__corner--tl { top: 7px; left: 5px; } .card__corner--br { bottom: 7px; right: 5px; rotate: 180deg; }
+.card__value { font-weight: var(--strong); font-variant-numeric: lining-nums; } .card__suit { width: .58em; height: auto; margin-top: 3px; }
+.card__art { position: absolute; inset: 10% 23%; } .card__pips { position: absolute; inset: 0; width: 100%; height: 100%; }
+.card__ace { position: absolute; top: 50%; left: 50%; width: 82%; height: auto; translate: -50% -50%; }
+.card .seal { position: absolute; left: 50%; bottom: -9px; margin-left: -13.500px; }
+.card__name { display: block; font-family: var(--font-display); font-size: clamp(1.3rem, 1.75vw, 1.55rem); line-height: 1; letter-spacing: .015em; text-wrap: balance; }
+.card__rank { display: block; margin-top: 7px; font-size: var(--fs-s); line-height: 1.2; color: #f8efdc; }
+.card[aria-selected="true"] .card__name { text-decoration: underline; text-decoration-color: var(--ember-2); text-decoration-thickness: 3px; text-underline-offset: 5px; }
+/* dealt once, from the middle of the table */
+.js .felt[data-reveal] .card { opacity: 0; transform: translate(calc((var(--n) / 2 - .5 - var(--i)) * 60%), -70px) rotate(calc((var(--i) - 2) * 9deg)); }
+.js .felt[data-reveal].is-shown .card { opacity: 1; transform: translateY(var(--lift, 0)) rotate(var(--tilt, 0deg)); transition: transform .65s var(--ease-out), opacity .2s; transition-delay: calc(var(--i) * 70ms); }
+.js .felt[data-reveal].is-dealt .card { transition: transform .4s var(--ease-out); transition-delay: 0s; }
+
+/* the card's other side, face up on the cloth */
+.hand__notes { display: grid; align-items: start; perspective: 1500px; }
+.note { position: relative; padding: clamp(20px, 2.2vw, 32px); border-radius: 13px; color: var(--ink); background: var(--fibres), radial-gradient(110% 90% at 30% 0%, #fffaf0, #f3e8cd 70%, #e7d8b4); box-shadow: inset 0 0 0 1px #b9a786, inset 0 0 0 7px rgba(255, 250, 238, .8), inset 0 0 0 8px rgba(143, 43, 30, .36), 0 3px 0 -1px #cbb98f, 0 22px 26px -12px rgba(0, 0, 0, .8); }
+.js .note { grid-area: 1 / 1; height: 100%; } .js .note[hidden] { display: block; visibility: hidden; }
+.note:focus-visible { outline: 4px solid #fff; outline-offset: 4px; border-radius: 13px; }
+.note + .note { margin-top: 0; } html:not(.js) .note + .note { margin-top: 18px; }
+.note__name { font-family: var(--font-display); font-weight: 400; font-size: var(--d-3); line-height: .94; letter-spacing: .012em; }
+.note__field { margin-top: 4px; font-style: italic; font-size: var(--fs-m); color: var(--ink-2); }
+.note__brief { margin-top: 10px; font-size: var(--fs-m); line-height: 1.5; }
+.note__facts { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 26px; margin-top: 14px; }
+.note__facts > div { padding: 9px 0; border-top: 1px solid rgba(42, 29, 20, .3); }
+.note__facts dt { font-size: var(--fs-s); color: var(--ink-2); line-height: 1.3; } .note__facts dd { font-weight: var(--strong); font-size: var(--fs-m); line-height: 1.35; font-variant-numeric: lining-nums; }
+.note--mine .note__part dd { color: var(--oxblood); }
+.note__fine { display: block; font-weight: 400; font-size: var(--fs-s); color: var(--ink-2); } .note__link .note__fine { display: inline-block; font-style: italic; }
+.note__more { margin-top: 8px; font-weight: var(--strong); } .note__more a { display: inline-block; padding: 9px 0; color: var(--oxblood); text-underline-offset: .2em; } .note__more + .note__link { margin-top: -6px; }
+.note__index { display: none; }
+.note__link { margin-top: 6px; font-weight: var(--strong); font-size: var(--fs-s); } .note__link a { display: inline-block; padding: 9px 0; color: var(--ink); text-underline-offset: .2em; }
+
+/* the score sheet */
+.tally { align-self: start; padding: clamp(18px, 2vw, 28px); color: var(--ink); background: linear-gradient(90deg, transparent calc(100% - 15px - var(--dp)), rgba(178, 50, 30, .42) calc(100% - 15px) calc(100% - 14px - var(--dp)), transparent calc(100% - 14px)), var(--fibres), #efe6cf; box-shadow: 0 18px 22px -12px rgba(0, 0, 0, .75), 0 3px 8px rgba(0, 0, 0, .35); rotate: .7deg; }
+.tally summary { display: flex; align-items: center; justify-content: space-between; gap: 14px; min-height: 44px; font-family: var(--font-display); font-weight: 400; font-size: var(--d-2); line-height: 1; letter-spacing: .012em; cursor: pointer; }
+.tally summary::-webkit-details-marker { display: none; } .tally summary::after { content: ""; flex: none; width: 11px; height: 11px; margin: 0 6px 5px; border: solid var(--ink); border-width: 0 2.4px 2.4px 0; rotate: 45deg; transition: rotate .2s; } .tally[open] summary::after { rotate: 225deg; margin-bottom: -6px; }
+.tally__text { font-size: var(--fs-b); line-height: 1.45; }
+.tally table { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: var(--fs-b); line-height: 1.25; font-variant-numeric: lining-nums tabular-nums; }
+.tally th, .tally td { padding: 8px 7px 8px 0; text-align: left; font-weight: 400; vertical-align: middle; } .tally th:last-child, .tally td:last-child { padding-right: 0; }
+.tally thead th { font-size: var(--fs-s); font-style: italic; color: var(--ink-2); vertical-align: bottom; } .tally .num { text-align: right; }
+.tally tbody tr { border-top: 1px solid rgba(58, 92, 130, .5); } .tally tbody th { font-weight: var(--strong); } .tally small { font-size: var(--fs-s); font-weight: 400; color: var(--ink-2); white-space: nowrap; }
+.tally tfoot tr { border-top: 3px double var(--ink); } .tally tfoot th, .tally tfoot td { font-weight: var(--strong); padding-top: 10px; }
+.tally__diff { position: relative; width: 33%; } td.tally__diff { height: 40px; } .tally__diff b { display: block; text-align: right; font-weight: var(--strong); } thead .tally__diff { text-align: right; }
+.tally__bar { position: absolute; top: 50%; height: 14px; margin-top: -7px; width: calc(var(--v) * (50% - 34px) + 1px); }
+.tally__bar--up { left: calc(50% - 22px); background: #2c5a80; border-radius: 0 3px 3px 0; } .tally__bar--down { right: calc(50% + 22px); background: #a33a26; border-radius: 3px 0 0 3px; }
+tbody .tally__diff::before { content: ""; position: absolute; left: calc(50% - 22px); top: 0; bottom: 0; width: 1.5px; background: var(--ink); opacity: .7; }
+.tally__fine { margin-top: 10px; font-size: var(--fs-s); line-height: 1.45; font-style: italic; color: var(--ink-2); }
+.felt__call { font-family: var(--font-display); font-size: var(--d-2); line-height: 1.02; letter-spacing: .015em; color: #ffe3b4; text-wrap: balance; }
+.felt__sources { margin-top: calc(-1 * clamp(8px, 1.2vw, 20px)); font-size: var(--fs-s); line-height: 1.5; color: #f0e4cb; } .felt__sources a { text-underline-offset: .2em; }
+
+/* beside the score sheet the note is taller than its words: it keeps the corner of the card it belongs to */
+@media (min-width: 1001px) {
+  .note__index { position: absolute; right: 22px; bottom: 20px; display: flex; flex-direction: column; align-items: center; rotate: 180deg; color: #1c1612; font-size: 3.1rem; line-height: .86; font-weight: var(--strong); font-variant-numeric: lining-nums; }
+  .note__index svg { width: .62em; height: auto; margin-top: 7px; } .note__index--red { color: #a8261a; }
+}
+@media (max-width: 1000px) {
+  .felt { grid-template-columns: minmax(0, 1fr); border-radius: 24px; }
+  .key__pick { margin-left: 0; }
+}
+/* the sign above, the words below; a phone on its side keeps them next to each other (the same condition in render.ts) */
+@media (max-width: 1000px) and (min-height: 521px), (max-width: 640px) and (max-aspect-ratio: 1) {
+  .beat__pic { --s: .22; --cx: 50%; --cy: 30.7%; aspect-ratio: 16 / 25; } .beat--first .beat__pic { --s: .235; --cy: 33%; }
+  .beat--second .beat__pin { grid-template-columns: minmax(0, 1fr); align-content: space-between; padding-left: var(--gutter); }
+  .beat--second .beat__sign { --h: min(28svh, 50vw); justify-self: center; margin: 9svh 0 0; }
+  .beat--first .beat__pin { grid-template: 1fr auto auto / minmax(0, 1fr); row-gap: 14px; } .beat--first .beat__sign { --h: min(28svh, 56vw); grid-area: 1 / 1; margin-top: 9svh; }
+  .beat--first .beat__say--r { grid-row: 3; justify-self: start; } .beat--first .beat__say { max-width: 38em; }
+  .beat__big { font-size: clamp(2.5rem, 11vw, 4.4rem); margin-bottom: 8px; }
+}
+/* upright, the sign stands higher in the frame and is reached sooner: the edge of the camp keeps its own moment first */
+@media (max-aspect-ratio: 1) { .chapter--heist .chapter__card { margin-bottom: 58vh; } }
+@media (max-width: 640px) {
+  .chapter--heist .chapter__card, .chapter--showdown .chapter__card { margin-bottom: 54vh; }
+  .beat { height: 122svh; } .beat--first { height: 130svh; } .beat__pin { padding-bottom: clamp(18px, 3svh, 30px); }
+  .beat--first .beat__say p:not(.beat__big), .beat--second .beat__say p:not(.beat__big) { font-size: var(--fs-b); line-height: 1.4; }
+  .margin { margin-top: 14px; } .margin dl { gap: 5px; } .margin figcaption { margin-top: 7px; }
+  .felt { margin-inline: -2px; margin-top: 44px; padding: 22px 16px; gap: 16px; box-shadow: inset 0 0 50px rgba(0, 0, 0, .5), inset 0 3px 9px rgba(0, 0, 0, .7), 0 0 0 2px #1a0f08, 0 0 0 11px #54331d, 0 0 0 12px #7c5130, 0 0 0 13px #1a0f08, 0 34px 50px -18px rgba(18, 6, 0, .85); }
+  .key { gap: 6px 20px; font-size: var(--fs-s); line-height: 1.35; } .felt--night .key li:first-child { display: none; }      /* told in chapter IV, and under every card */
+  .key__ace { width: 21px; height: 28px; } .seal { width: 24px; height: 24px; font-size: .875rem; } .card .seal { margin-left: -12px; }
+  /* the hand lies in one row that runs under the thumb: whichever card is taken, its note is the next thing below */
+  .hand__cards { justify-content: flex-start; gap: 12px; margin: 0 -16px; padding: 22px 16px 10px; overflow: auto hidden; scroll-snap-type: x proximity; scrollbar-width: none; overscroll-behavior-x: contain; } .hand__cards::-webkit-scrollbar { display: none; }
+  .card { flex: 0 0 86px; scroll-snap-align: center; } .felt--night .card { flex-basis: 96px; max-width: none; }
+  /* no room for a suit under the value: beside the pips it would be counted */
+  .card__corner { font-size: 18px; } .card__corner .card__suit { display: none; } .card__name { font-size: var(--d-0); } .card__face { border-radius: 7px; }
+  .note { padding: 18px 16px; } .note__facts { gap: 0 16px; margin-top: 10px; } .note__facts > div { padding: 8px 0; } .note__facts dd { font-size: var(--fs-b); line-height: 1.3; }
+  /* the score sheet folds: name and difference on one line, the two scores and the bar under them */
+  .tally { rotate: 0deg; padding: 8px 16px; } .tally[open] { padding-bottom: 16px; } .tally table, .tally thead, .tally tbody, .tally tfoot { display: block; }
+  .tally tr { display: grid; grid-template-columns: auto auto minmax(0, 1fr) 40%; column-gap: 5px; padding: 7px 0; } .tally tr > * { padding: 0; }
+  .tally tr > th:first-child { grid-area: 1 / 1 / 2 / 4; } .tally thead th:first-child { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .tally tr > .num { grid-row: 2; text-align: left; font-size: var(--fs-s); color: var(--ink-2); font-weight: 400; } .tally .num + .num::before { content: "against "; }
+  .tally thead tr { grid-template-columns: minmax(0, 1fr) auto; } .tally thead .num { grid-area: 1 / 1; } .tally thead .num + .num { grid-area: 2 / 1; }
+  .tally tfoot .num { color: var(--ink); font-weight: var(--strong); } .tally tfoot .num + .num::before { font-weight: 400; }
+  .tally tr > .tally__diff { grid-area: 1 / 4 / 3 / 5; width: auto; height: auto; } .tally thead .tally__diff { grid-area: 1 / 2 / 3 / 3; align-self: end; white-space: nowrap; }
+  .tally__bar { top: auto; bottom: 3px; margin: 0; height: 9px; width: calc(var(--v) * 48% + 1px); } .tally__bar--up { left: 50%; } .tally__bar--down { right: 50%; } tbody .tally__diff::before { left: 50%; top: auto; height: 17px; bottom: -1px; }
+}
+/* a phone on its side has no height to hold a shot in */
+@media (max-height: 520px) {
+  .beat, .beat--first { height: auto; } .beat__pin { position: relative; height: auto; min-height: 100svh; row-gap: 18px; }
+  .beat__big { font-size: clamp(2.2rem, 5vw, 2.8rem); margin-bottom: 6px; } .beat .beat__say p:not(.beat__big) { font-size: 1rem; line-height: 1.38; } .margin { margin-top: 10px; }
+  .beat--second .beat__sign { --h: min(56svh, 23vw); } .beat--first .beat__sign { --h: 40svh; margin-top: 3svh; }
+}
+@media (max-height: 520px) and (max-width: 640px) and (max-aspect-ratio: 1) {
+  .beat--second .beat__sign, .beat--first .beat__sign { --h: 46svh; margin-top: 4svh; }
+}

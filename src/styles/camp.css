@@ -1,0 +1,67 @@
+/* ------------------------------------------------------------------ */
+/* Epilogue: the campfire. Words left, telegram right, the fire between */
+/* ------------------------------------------------------------------ */
+.chapter--campfire { padding-bottom: calc(var(--band) + 8vh); }
+.campfire { display: grid; grid-template-columns: minmax(0, 1fr) minmax(320px, 440px); gap: clamp(28px, 5vw, 80px); align-items: start; }
+.campfire__fire { display: none; }
+/* the address first and large, then what one can do with it */
+.campfire__for { max-width: 30ch; font-size: var(--fs-xl); line-height: 1.4; }
+.campfire__mail { margin-top: 16px; font-size: clamp(1.5rem, 2.5vw, 2.15rem); font-weight: var(--strong); line-height: 1.2; } .campfire__mail a { display: inline-block; padding: 8px 0; color: #ffd9a6; text-decoration-thickness: 1.5px; text-underline-offset: .18em; overflow-wrap: anywhere; } .campfire__mail a:hover { color: #fff; }
+.campfire__do { gap: 10px; margin-top: 12px; } .campfire__do .copy { min-height: 48px; font-size: var(--fs-m); padding-inline: 22px; }
+.campfire__more { display: flex; flex-wrap: wrap; gap: 4px 28px; margin-top: 16px; padding-top: 10px; border-top: 1px solid rgba(242, 233, 216, .4); }
+.wire { display: inline-block; padding: 10px 0; font-weight: var(--strong); color: var(--bone); text-underline-offset: .22em; text-decoration-thickness: 1px; } .wire:hover { text-decoration-thickness: 2px; }
+.copy { min-height: 44px; padding: 0 16px; background: rgba(8, 6, 14, .5); border: 1px solid rgba(242, 233, 216, .6); color: var(--bone); border-radius: 2px; font-size: var(--fs-s); font-weight: var(--strong); } .copy:hover { background: rgba(242, 233, 216, .16); border-color: var(--bone); }
+.copy.is-done { border-color: var(--ember-2); color: var(--ember-2); }
+.copy--ink { color: var(--ink); border-color: rgba(42, 29, 20, .7); background: none; } .copy--ink:hover, .copy--ink.is-done { color: var(--oxblood); border-color: var(--oxblood); background: rgba(42, 29, 20, .06); }
+.copybox { display: inline-flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.copy__manual { font: 400 var(--fs-b)/1.4 var(--font-text); color: var(--ink); background: #fff8e6; border: 1px solid var(--ember-2); border-radius: 2px; padding: 8px 10px; min-width: min(20rem, 100%); }
+.copy__status { flex-basis: 100%; font-size: var(--fs-s); padding-bottom: 10px; } .copy__status:empty { display: none; }
+
+/* a post-office form: printed frame, typed answers, room round the edges */
+.telegram { position: relative; container-type: inline-size; padding: 34px clamp(26px, 8cqi, 38px) 30px; color: var(--ink); background: linear-gradient(180deg, transparent 80%, rgba(130, 84, 24, .18)), var(--fibres), var(--grain), #efe2b6; box-shadow: 0 1px 0 rgba(255, 250, 225, .6) inset, 0 30px 40px -18px rgba(0, 0, 0, .85), 0 4px 12px rgba(0, 0, 0, .45); rotate: .6deg; }
+.telegram::before { content: ""; position: absolute; inset: 12px; border: 1.5px solid rgba(42, 29, 20, .6); pointer-events: none; }
+.telegram__top { border-bottom: 3px double var(--ink); padding-bottom: 12px; margin-bottom: 16px; }
+.telegram__head { font-family: var(--font-wood); font-weight: 400; font-size: clamp(1.55rem, 9.4cqi, 2.3rem); line-height: 1; letter-spacing: .06em; }
+.telegram__to { margin-top: 8px; font-family: var(--font-type); font-size: var(--fs-b); line-height: 1.35; }
+.telegram__field { margin-bottom: 14px; } .telegram__field label { display: block; font-size: var(--fs-s); font-weight: var(--strong); margin-bottom: 2px; }
+.telegram__field input, .telegram__field textarea { display: block; width: 100%; min-height: 46px; padding: 9px 8px; font-family: var(--font-type); font-size: var(--fs-b); line-height: 30px; color: var(--ink); background: rgba(255, 251, 234, .62); border: 0; border-bottom: 1.5px solid var(--ink); border-radius: 0; }
+.telegram__field textarea { padding: 0 8px; min-height: 154px; resize: vertical; background: repeating-linear-gradient(180deg, transparent 0 calc(29px - var(--dp)), rgba(42, 29, 20, .36) 29px calc(30px - var(--dp)), transparent 30px) local, rgba(255, 251, 234, .62); }
+.telegram__field input:focus-visible, .telegram__field textarea:focus-visible { box-shadow: none; outline: 3px solid var(--oxblood); outline-offset: 2px; }
+.telegram__field [aria-invalid="true"] { border-bottom-color: var(--oxblood); background-color: rgba(143, 43, 30, .12); }
+.telegram__err { margin-top: 4px; font-size: var(--fs-s); font-weight: var(--strong); color: var(--oxblood); }
+.telegram .btn--ink { width: 100%; margin-top: 4px; }
+.telegram__fine { margin-top: 12px; font-size: var(--fs-s); line-height: 1.45; color: var(--ink-2); }
+.telegram__after { margin-top: 14px; padding-top: 12px; border-top: 1px dashed rgba(42, 29, 20, .6); font-size: var(--fs-s); line-height: 1.45; } .telegram__after .copybox { margin-top: 8px; }
+
+/* ------------------------------------------------------------------ */
+/* Credits                                                            */
+/* ------------------------------------------------------------------ */
+/* the night closes over the scene before the first line, whatever the length of the roll */
+.credits { --close: 22vh; padding: var(--close) var(--gutter) calc(var(--band) + 7vh); background: linear-gradient(180deg, transparent, rgba(0, 0, 0, .42) calc(var(--close) * .45), rgba(0, 0, 0, .86) var(--close), #000 calc(var(--close) * 1.7)); }
+.credits__roll { max-width: 860px; margin: 0 auto; }
+.credits dl { display: grid; gap: 26px; } .credits dl > div { display: grid; grid-template-columns: 1fr 1.25fr; gap: 28px; align-items: baseline; }
+.credits dt { text-align: right; font-style: italic; color: var(--bone-2); } .credits dd { font-family: var(--font-display); font-size: var(--d-n); line-height: 1.2; letter-spacing: .02em; }
+.credits .credits__small { font-family: var(--font-text); font-size: var(--fs-m); line-height: 1.5; letter-spacing: 0; color: var(--bone-2); } .credits a { color: var(--bone); text-underline-offset: .2em; }
+.credits__fin { margin-top: 8vh; text-align: center; font-family: var(--font-wood); font-size: clamp(3rem, 7vw, 5.4rem); line-height: 1.2; letter-spacing: .04em; }
+/* the film is over: what a visitor may still want to do */
+.credits__go { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 18px; } .credits .credits__go .btn { text-decoration: none; } .credits .credits__go .btn--sun { color: #1a0e06; }
+.credits__copy { margin-top: 26px; text-align: center; font-size: var(--fs-s); color: var(--bone-2); }
+
+@media (min-width: 1200px) { .campfire { grid-template-columns: minmax(0, 480px) minmax(200px, 1fr) minmax(360px, 430px); gap: 0; } .telegram { grid-column: 3; } }
+/* two columns leave no room between them: the fire burns above the telegram, beside the title */
+@media (min-width: 901px) and (max-width: 1199px) {
+  .campfire { row-gap: 0; }
+  .campfire__copy { grid-area: 1 / 1 / span 2; }
+  .campfire__fire { display: block; grid-area: 1 / 2; height: 23svh; margin-top: -24svh; }
+  .telegram { grid-area: 2 / 2; }
+}
+/* over a still, the shade behind these lines ends where they do: the fire is beside them */
+@media (min-width: 641px) and (max-width: 900px) { .campfire__copy { --to: calc(100% - 29rem); } }
+@media (max-width: 900px) {
+  .campfire { grid-template-columns: minmax(0, 1fr); }
+  .campfire__fire { display: block; height: 30svh; }                /* where the fire itself must stand (scene/world.ts) */
+  .campfire__copy .btn { flex: 1 1 auto; padding-inline: 14px; }
+  .telegram { justify-self: center; width: 100%; max-width: 480px; }
+  .credits { --close: 120px; padding-bottom: 56px; } .credits__fin { margin-top: 40px; } .credits__go { margin-top: 8px; }
+  .credits dl { gap: 18px; } .credits dl > div { grid-template-columns: minmax(0, 1fr); gap: 2px; text-align: center; } .credits dt { text-align: center; } .credits dd { font-size: var(--d-1); } .credits .credits__small { font-size: var(--fs-b); }
+}

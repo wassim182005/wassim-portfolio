@@ -1,0 +1,192 @@
+/* ------------------------------------------------------------------ */
+/* Chapter frame                                                      */
+/* ------------------------------------------------------------------ */
+.chapter {
+  position: relative;
+  min-height: 100vh; min-height: 100svh;
+  padding: calc(var(--band) + 12vh) var(--gutter) calc(var(--band) + 12vh);
+}
+/* Long pages are laid out piece by piece (ui/page.ts): until its turn comes, a chapter below the opening is a box of
+   about its own height. Search, links and screen readers find everything in it all the same. */
+.js :is(main > section:not(:first-child), .credits) { content-visibility: auto; contain-intrinsic-size: auto none auto var(--about, 2000px); }
+#brief { --about: 1040px; } #chapter-1 { --about: 1360px; } #chapter-2 { --about: 2000px; } #chapter-3 { --about: 2750px; } #chapter-4 { --about: 3000px; } #chapter-5 { --about: 6100px; } #chapter-6 { --about: 2080px; } #epilogue { --about: 1140px; } .credits { --about: 1000px; }
+@media (max-width: 640px) { #brief { --about: 1860px; } #chapter-1 { --about: 1610px; } #chapter-2 { --about: 1330px; } #chapter-3 { --about: 3380px; } #chapter-4 { --about: 2800px; } #chapter-5 { --about: 6000px; } #chapter-6 { --about: 1890px; } #epilogue { --about: 1620px; } }
+html.is-unfolding { overflow-anchor: none; }
+/* the first picture is the opening alone; the band gets its words in the second, the short version joins in the third, chapter I and
+   the names of the chapters in the fourth */
+html.js:not([data-painted]) .band > * { display: none; }
+html.js:not([data-painted="more"], [data-painted="all"]) #brief, html.js:not([data-painted="all"]) #chapter-1 { content-visibility: hidden; }
+html.js:not([data-painted="all"]) :is(.chapters__t, .chapters__extra, .tag) { display: none; }
+@media print { main > section, .credits { content-visibility: visible !important; } .prologue__say, .proofs { opacity: 1 !important; } }
+.tc-line, .tc-inner { display: block; }
+.chapter__card { position: relative; margin: 0 0 clamp(32px, 6vh, 64px); max-width: 1200px; }
+/* Over a still, words on the open landscape carry their own soft shade; once the landscape is live the film pass
+   does it instead (ui/legibility.ts) and these step aside. The shade is a darker tone of the hour's own light, not black,
+   and beside the edge of the window it begins outside it, so it falls across the picture like dusk and shows no corner. */
+[data-nd] { position: relative; }
+[data-nd]::before {
+  content: ""; position: absolute; z-index: -1; pointer-events: none; inset: -1.7em var(--to, -2em) -1.7em var(--from, -2em); border-radius: 3em;
+  background: rgb(var(--shade, 24 13 8) / .7); filter: blur(1.8em); transition: opacity .8s, visibility 0s .8s;
+}
+[data-nd="title"] { width: fit-content; max-width: 100%; }
+[data-nd="title"]::before { inset: -.2em var(--to, -.34em) -.2em var(--from, -.34em); background: rgb(var(--shade, 24 13 8) / .5); filter: blur(38px); }
+.chapter { --edge: calc(-1 * var(--gutter) - 90px); }
+:is(.prologue__title, .prologue__lede, .chapter__num, .chapter__title, .chapter__intro, .wanted__lead, .campfire__copy, .beat__say--l > *) { --from: var(--edge); }
+:is(.proofs, .beat__say--r > *, .beat--second .beat__say > *) { --to: var(--edge); }
+@media (max-width: 640px) and (max-aspect-ratio: 1) { [data-nd] { --from: var(--edge); --to: var(--edge); } }
+#prologue { --shade: 30 15 14; } #chapter-2, #chapter-3 { --shade: 36 23 13; } #chapter-4 { --shade: 44 25 11; } #chapter-5 { --shade: 62 24 9; } #chapter-6, #epilogue { --shade: 10 9 17; }
+html.world-live [data-nd]::before { opacity: 0; visibility: hidden; }
+.chapter__num {
+  font-style: italic; font-size: var(--fs-xl); line-height: 1.5; color: var(--bone); width: fit-content;
+}
+.chapter__title {
+  font-family: var(--font-display); font-weight: 400; text-transform: uppercase;
+  font-size: clamp(4rem, 11vw, 10.5rem); line-height: .86; letter-spacing: .005em;
+  color: var(--bone);
+  text-wrap: balance;
+}
+.chapter__intro { position: relative; max-width: 44ch; font-size: var(--fs-xl); line-height: 1.45; margin: -20px 0 40px; }
+
+/* Title-card reveal (set up by JS; static without it) */
+.js .chapter__title .tc-line { display: block; clip-path: inset(-1em -1em -.01em); }
+.js .chapter__card.is-shown .tc-line { clip-path: inset(-1em); transition: clip-path 0s 1.1s; }     /* open once the title has risen, so its shadow is never cut */
+.js .chapter__title .tc-inner { display: block; transform: translateY(105%); }
+.js .chapter__card.is-shown .tc-inner { transform: none; transition: transform 1.1s var(--ease-out); }
+.js .chapter__card .chapter__num { opacity: 0; transition: opacity .8s .25s; }
+.js .chapter__card.is-shown .chapter__num { opacity: 1; }
+
+
+/* ------------------------------------------------------------------ */
+/* Opening                                                            */
+/* ------------------------------------------------------------------ */
+/* The name stands in the part of the sky that is still night, sun and horizon keep the middle to themselves, and what there
+   is to read and to press lies on the ground in front, on one line. */
+.chapter--prologue { display: grid; grid-template: auto 1fr auto / minmax(0, 1fr); padding-top: calc(var(--band) + clamp(14px, 5.6vh, 58px)); padding-bottom: calc(var(--band) + clamp(18px, 4.4vh, 44px)); }
+.prologue__title {
+  font-family: var(--font-display); font-weight: 400; text-transform: uppercase; width: fit-content;
+  font-size: min(10.7vw, 18.6vh, 14rem); line-height: .8; letter-spacing: -.004em; color: var(--bone); margin: 0 0 clamp(20px, 4vh, 40px) -.03em;
+}
+.prologue__title .ln { display: block; width: max-content; }
+.prologue__title .ln + .ln { font-size: var(--even, .7573em); line-height: .84; margin-top: .1em; color: #f0d3a0; }       /* both lines end together */
+.prologue__foot { grid-row: 3; display: grid; grid-template-columns: minmax(0, 36rem) minmax(0, 45rem); justify-content: space-between; align-items: end; gap: clamp(26px, 5vw, 90px); }
+.prologue__lede { font-size: clamp(1.125rem, 1.45vw, 1.5rem); line-height: 1.42; }
+.prologue__lede strong { font-weight: var(--strong); }
+.prologue__cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: clamp(14px, 2.6vh, 26px); }
+
+/* the billing block of a film poster: thin rules, no boxes, every line a door */
+.proofs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(18px, 2.2vw, 38px); }
+.proof { --tone: #f3bf6b; display: block; height: 100%; padding: 16px 0 4px; border-top: 1px solid rgba(242, 233, 216, .5); color: var(--bone); text-decoration: none; transition: border-color .2s; }
+.proof--silver { --tone: #dfe4e8; } .proof--brass { --tone: #f5a663; }
+.proof__fig { display: block; font-family: var(--font-display); font-size: var(--d-1); line-height: 1; letter-spacing: .015em; white-space: nowrap; color: var(--tone); }
+.proof__fig b { font-weight: 400; font-size: clamp(3.3rem, 4.7vw, 5rem); line-height: .78; letter-spacing: 0; }
+.proof strong { display: block; margin-top: 12px; font-family: var(--font-display); font-weight: 400; font-size: var(--d-1); line-height: 1; letter-spacing: .015em; text-decoration: underline; text-decoration-color: rgba(242, 233, 216, .45); text-decoration-thickness: 1px; text-underline-offset: .16em; transition: text-decoration-color .2s; }
+.proof__txt { display: block; margin-top: 7px; font-size: var(--fs-s); line-height: 1.36; color: #e6dcc8; }
+.proof:is(:hover, :focus-visible) { border-color: var(--tone); } .proof:is(:hover, :focus-visible) strong { text-decoration-color: currentColor; }
+@media (max-width: 1319px) { .prologue__foot { grid-template-columns: minmax(0, 1fr) minmax(0, 1.14fr); } }
+/* figure and words on one line; with much larger type the words go below */
+@media (min-width: 1141px) { .proof__fig { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: .168em; row-gap: 6px; } }
+@media (min-width: 961px) and (max-width: 1140px) { .proof__fig { white-space: normal; } .proof__fig b { display: block; margin-bottom: 6px; } }
+@media (max-width: 960px), (max-aspect-ratio: 1) { .prologue__title { font-size: min(15vw, 14vh); } .prologue__foot { grid-template-columns: minmax(0, 1fr); gap: clamp(20px, 3.2vh, 40px); } .prologue__lede { max-width: 37em; } }
+
+/* ------------------------------------------------------------------ */
+/* The short version                                                  */
+/* ------------------------------------------------------------------ */
+.chapter--brief { min-height: 0; padding-top: clamp(40px, 10vh, 110px); padding-bottom: clamp(60px, 16vh, 180px); }
+.slip { max-width: 1240px; padding: clamp(22px, 3.2vw, 44px); color: var(--ink); }
+.slip__head { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: clamp(16px, 3vw, 48px); align-items: end; }
+.slip__title { font-family: var(--font-display); font-weight: 400; text-transform: uppercase; font-size: var(--d-5); line-height: .86; letter-spacing: .005em; max-width: 8em; text-wrap: balance; }
+.slip__lede { font-size: var(--fs-l); line-height: 1.45; max-width: 56ch; }
+/* what a recruiter came for, before anything else */
+.slip__links { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 10px; margin-top: 20px; padding: 16px 0; border-block: 1px solid rgba(42, 29, 20, .5); } @media (min-width: 901px) and (max-width: 1160px) { .slip__links .btn { padding-inline: 13px; } }
+.slip .slip__mail { display: inline-grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0; } .slip__mail > :is(.copy__status, .copy__manual) { grid-column: 1 / -1; } .slip__mail .btn { border-radius: 2px 0 0 2px; } .slip__mail .copy { min-height: 48px; min-width: 5.4em; border-left: 0; border-radius: 0 2px 2px 0; } .slip__mail .copy__status { padding: 6px 0 0; }
+.slip__grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(18px, 2.6vw, 40px); margin-top: 18px; }
+.slip h3 { font-style: italic; font-weight: var(--strong); font-size: var(--fs-l); color: var(--oxblood); margin-bottom: 2px; }
+.slip__list li + li { border-top: 1px solid rgba(42, 29, 20, .22); }
+.slip__list a { display: block; padding: 9px 0; min-height: 44px; font-size: var(--fs-m); line-height: 1.38; text-decoration: none; }
+.slip__list a:hover { text-decoration: underline; }
+.slip__list b { font-family: var(--font-display); font-weight: 400; font-size: var(--d-1); line-height: 1; letter-spacing: .01em; margin-right: .1em; font-variant-numeric: lining-nums; }
+/* the door to the demonstration */
+.slip .slip__demo { display: flex; align-items: center; gap: clamp(16px, 2.4vw, 32px); margin-top: 18px; padding: 0 22px 0 0; text-decoration: none; color: var(--ink); background: linear-gradient(90deg, transparent, rgba(120, 76, 26, .12)), #e4d0a2; box-shadow: inset 0 0 0 1.5px rgba(42, 29, 20, .75), 0 3px 8px rgba(24, 8, 0, .22); transition: background-color .2s; }
+.slip .slip__demo:hover { color: var(--ink); background-color: #ecdab0; } .slip .slip__demo:focus-visible { box-shadow: var(--focus); } .slip__demo:hover strong { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .12em; }
+.slip__demo span { padding: 12px 0; font-size: var(--fs-m); line-height: 1.38; } .slip__demo strong { display: block; font-family: var(--font-display); font-weight: 400; font-size: var(--d-2); line-height: 1; letter-spacing: .012em; color: var(--oxblood); margin-bottom: 3px; }
+.slip__map { flex: none; width: clamp(180px, 20vw, 230px); border-right: 1.5px solid rgba(42, 29, 20, .75); background: #f4ead0; fill: none; stroke-linejoin: round; stroke-linecap: round; }
+.m-rock { fill: #b98f5f; stroke: #2a1d14; stroke-width: 1.8; } .m-bed { stroke: rgba(42, 29, 20, .45); } .m-way { stroke: #1f4468; stroke-width: 3; stroke-dasharray: 7 6; } .m-line { stroke: #2a1d14; stroke-width: 1.8; fill: #fffaf0; } .m-red { fill: #b2321e; stroke: none; }
+.m-drop circle { fill: #fffaf0; stroke: #1f4468; stroke-width: 2.4; } .m-drop text { font: var(--strong) 15px var(--font-text); fill: #2a1d14; text-anchor: middle; }
+.slip__fine { font-size: var(--fs-s); font-style: italic; color: var(--ink-2); margin-top: 12px; }
+.btn--line { color: var(--ink) !important; background: none; border-color: rgba(42, 29, 20, .55); backdrop-filter: none; -webkit-backdrop-filter: none; }
+.btn--line:hover { background: rgba(42, 29, 20, .08); border-color: var(--ink); }
+
+/* ------------------------------------------------------------------ */
+/* Chapter I: at the notice board                                     */
+/* ------------------------------------------------------------------ */
+.chapter--wanted { padding-top: 0; padding-bottom: 14vh; }
+.wanted { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, auto); gap: clamp(28px, 5vw, 88px); max-width: 1400px; }
+.wanted__copy { padding-top: calc(var(--band) + 12vh); padding-bottom: 12vh; }
+.wanted .chapter__title { font-size: clamp(4rem, 9.4vw, 9rem); }
+.wanted__lead { text-wrap: balance; max-width: 24em; font-size: clamp(1.3rem, 2vw, 1.75rem); line-height: 1.4; margin-bottom: clamp(36px, 22vh, 220px); }
+.wanted__stage { position: relative; }
+/* the sheet's place in the layout: with the landscape live, the camera walks up to the board and puts the real one here */
+/* (below it there is room for the button that brings it closer) */
+.poster { position: sticky; top: calc(var(--band) + 14px + (100svh - 2 * var(--band) - 88px - var(--sheet)) / 2); --sheet: min(calc(100svh - 2 * var(--band) - 88px), 64vw); height: var(--sheet); aspect-ratio: 2048 / 2944; }
+.poster picture { display: block; height: 100%; cursor: zoom-in; }
+.poster img { width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 18px 24px rgba(0, 0, 0, .5)); transform: rotate(-1deg); transition: opacity .6s; }
+.poster__look { position: absolute; left: 0; top: calc(100% + 12px); min-height: 44px; padding: 8px 16px; white-space: nowrap; transition: background .25s, border-color .25s, color .25s, transform .25s var(--ease-out), opacity .3s; }
+html.poster-live .poster img { opacity: 0; }
+/* the camera has turned away from the board, and a button left alone in the sky says nothing (who comes to it by keyboard still finds it) */
+html.poster-live .poster.is-away .poster__look:not(:focus-visible) { opacity: 0; pointer-events: none; }
+.casefile { position: relative; max-width: 560px; padding: 30px clamp(20px, 2.4vw, 34px) 26px; color: var(--ink); transform: rotate(-.5deg); }
+.casefile__tab { position: absolute; top: -26px; left: 18px; padding: 4px 18px 2px; background: #d9c79f; border-radius: 4px 4px 0 0; font-family: var(--font-type); font-size: var(--fs-b); }
+.casefile dl { display: grid; gap: 12px; }
+.casefile dl div { display: grid; grid-template-columns: 6.4em 1fr; gap: 14px; }
+.casefile dl div + div { border-top: 1px solid rgba(42, 29, 20, .24); padding-top: 12px; }
+.casefile dt { font-family: var(--font-display); font-size: var(--d-1); line-height: 1.15; color: var(--oxblood); letter-spacing: .02em; }
+.casefile dd { font-size: var(--fs-m); line-height: 1.45; }
+
+/* arrivals */
+.js [data-reveal] { opacity: 0; transform: translateY(26px); transition: opacity .8s, transform .9s var(--ease-out); }
+.js [data-reveal].is-shown { opacity: 1; transform: none; }
+.js .casefile[data-reveal].is-shown { transform: rotate(-.5deg); }
+
+/* ------------------------------------------------------------------ */
+/* Responsive                                                         */
+/* ------------------------------------------------------------------ */
+@media (max-width: 900px) {
+  .chapter { padding-top: calc(var(--band) + 9vh); padding-bottom: 9vh; }
+  .slip__head, .slip__grid { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+}
+/* the poster under the words: on small screens, and on a phone on its side */
+@media (max-width: 900px), (max-height: 480px) {
+  .chapter--wanted { padding-top: calc(var(--band) + 9vh); }
+  .wanted { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .wanted__copy { display: contents; }
+  .wanted__copy > .chapter__card { order: 1; margin-bottom: 14px; } .wanted__lead { order: 2; margin-bottom: 22px; } .wanted__stage { order: 3; } .casefile { order: 4; margin-top: 124px; max-width: none; }
+  .poster { position: relative; top: auto; --sheet: min(calc(100svh - var(--band) - 96px), 128vw); margin: 0 auto; }
+}
+@media (max-width: 640px) {
+  .chapter--prologue { padding-top: calc(var(--band) + clamp(14px, 4.4vh, 40px)); padding-bottom: clamp(16px, 2.6vh, 26px); }
+  .prologue__title { font-size: calc((100vw - 2 * var(--gutter)) / 3.87); }      /* from margin to margin */
+  .prologue__lede { font-size: var(--fs-b); line-height: 1.4; } .prologue__cta { gap: 10px; } .skip, .prologue__cta .btn { font-size: var(--fs-b); } .prologue__cta .btn { flex: 1 1 auto; padding-inline: 14px; }
+  .proofs { gap: 14px; } .proof { padding-top: 12px; } .proof__fig { font-size: var(--d-0); white-space: normal; } .proof__fig b { display: block; font-size: 2.9rem; margin-bottom: 6px; }
+  .proof strong { margin-top: 10px; font-size: var(--d-0); } .proof__txt { margin-top: 5px; font-size: .875rem; line-height: 1.32; }
+  .chapter { padding-top: calc(var(--band) + 64px); padding-bottom: 72px; } .chapter--wanted { padding-top: calc(var(--band) + 64px); }
+  .chapter__title, .wanted .chapter__title { font-size: 21.5vw; line-height: .84; }
+  .casefile dl div { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+  .chapter--brief { padding-top: 56px; padding-bottom: 72px; }
+  .slip__title { max-width: none; } .slip__lede { font-size: var(--fs-b); } .slip__links { margin-top: 16px; gap: 8px; } .slip__links > .btn { flex: 1 1 auto; padding-inline: 8px; font-size: var(--fs-b); } .slip__links > .btn--ink { flex-basis: 100%; font-size: var(--fs-m); }
+  .slip__mail { flex: 1 1 100%; } .slip__mail .btn { flex: 1 1 auto; padding-inline: 10px; }
+  /* the demonstration follows the result it belongs to */
+  .slip { display: flex; flex-direction: column; } .slip__grid { display: contents; } .slip__grid > section { order: 3; margin-top: 18px; } .slip__grid > section:first-child { order: 1; } .slip__demo { order: 2; } .slip__fine { order: 4; }
+  .slip__list a { font-size: var(--fs-b); } .slip .slip__demo { flex-direction: column; align-items: stretch; gap: 0; padding: 0; } .slip__demo span { padding: 12px 14px 14px; font-size: var(--fs-b); } .slip__map { width: 100%; border-right: 0; border-bottom: 1.5px solid rgba(42, 29, 20, .75); }
+  .chapter__intro { margin-top: -12px; }
+}
+@media (max-width: 374px) { .prologue__cta { gap: 8px; } .skip, .prologue__cta .btn { font-size: 1rem; } .prologue__cta .btn { padding-inline: 6px; } .slip__mail .btn { padding-inline: 6px; font-size: clamp(.875rem, 4.3vw, 1rem); } .slip__mail .copy { min-width: 0; padding-inline: 12px; } }
+/* a phone on its side: the name and the words left, the results as three lines on the right */
+@media (max-height: 480px) and (min-aspect-ratio: 1) {
+  .chapter--prologue { grid-template: auto 1fr / minmax(0, 1.45fr) minmax(0, 1fr); column-gap: clamp(20px, 5vw, 60px); padding-top: calc(var(--band) + 14px); padding-bottom: 14px; }
+  .prologue__title { grid-area: 1 / 1; font-size: min(9.4vw, 19vh); margin-bottom: 12px; }
+  .prologue__foot { display: contents; } .prologue__say { grid-area: 2 / 1; align-self: end; } .prologue__lede { font-size: 1rem; line-height: 1.34; } .prologue__cta { margin-top: 12px; } .prologue__cta .btn { min-height: 44px; padding: 8px clamp(7px, 1.5vw, 14px); font-size: clamp(.9375rem, 1.9vw, 1.0625rem); }
+  .chapter__title, .wanted .chapter__title { font-size: min(11vw, 25vh); }
+  .poster { --sheet: calc(100svh - 2 * var(--band) - 16px); } .poster__look { left: auto; right: calc(100% + 20px); top: auto; bottom: 8px; width: 9.4em; white-space: normal; line-height: 1.15; text-align: center; } .casefile { margin-top: 48px; }
+  .proofs { grid-area: 1 / 2 / 3 / 3; grid-template-columns: minmax(0, 1fr); align-content: end; gap: 6px; }
+  .proof { padding: 8px 0 0; } .proof__fig { display: inline; font-size: 1.2rem; white-space: nowrap; } .proof__fig b { display: inline; font-size: var(--d-n); margin: 0; } .proof strong { display: inline; margin-left: .3em; font-size: 1.2rem; } .proof__txt { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+}

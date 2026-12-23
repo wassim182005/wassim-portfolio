@@ -1,0 +1,97 @@
+/* ------------------------------------------------------------------ */
+/* Chapter III: the maker's plate of the works, then its engraving.    */
+/* ------------------------------------------------------------------ */
+.chapter--engine .chapter__card { margin-bottom: clamp(48px, 24vh, 230px); }      /* the oil field, before the figures */
+
+.plate {
+  --cast: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='260' height='260'><filter id='c' x='0' y='0' width='100%' height='100%'><feTurbulence type='fractalNoise' baseFrequency='.32' numOctaves='3' seed='3' stitchTiles='stitch'/><feDiffuseLighting surfaceScale='1.5' lighting-color='%23a09488'><feDistantLight azimuth='235' elevation='52'/></feDiffuseLighting></filter><rect width='100%' height='100%' filter='url(%23c)'/></svg>");
+  --brass-lit: #ecc06c;
+  position: relative; max-width: 1200px; padding: clamp(30px, 3.6vw, 54px) clamp(24px, 4vw, 64px); color: #f1e8d6; border-radius: 12px;
+  background: radial-gradient(120% 130% at 12% 0%, rgba(255, 226, 180, .13), transparent 46%), linear-gradient(180deg, rgba(20, 16, 14, .7), rgba(12, 9, 8, .84)), var(--cast) #3a332e;
+  box-shadow: inset 0 0 0 2px #15110f, inset 0 0 0 4px #5b5047, inset 0 0 0 13px rgba(18, 14, 12, .5), inset 0 0 0 14.500px rgba(130, 114, 98, .55), 0 34px 50px -24px rgba(24, 8, 0, .8), 0 6px 14px rgba(24, 8, 0, .4);
+}
+.plate::before, .plate::after { content: ""; position: absolute; left: 24px; right: 24px; height: 15px; pointer-events: none; background: radial-gradient(circle at 50% 50%, transparent 7.500px, #0000 0), radial-gradient(circle at 36% 30%, #b8a896, #6c6056 42%, #2b2420 78%) 0 0 / 15px 15px no-repeat, radial-gradient(circle at 36% 30%, #b8a896, #6c6056 42%, #2b2420 78%) 100% 0 / 15px 15px no-repeat; -webkit-mask: radial-gradient(circle 7.500px at 7.500px 7.500px, #000 95%, #0000), radial-gradient(circle 7.500px at calc(100% - 7.500px) 7.500px, #000 95%, #0000); mask: radial-gradient(circle 7.500px at 7.500px 7.500px, #000 95%, #0000), radial-gradient(circle 7.500px at calc(100% - 7.500px) 7.500px, #000 95%, #0000); }
+.plate::before { top: 24px; } .plate::after { bottom: 24px; }
+.plate__head { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: clamp(16px, 3vw, 48px); align-items: end; }
+.plate__head h3 { font-family: var(--font-display); font-weight: 400; font-size: var(--d-4); line-height: .94; letter-spacing: .01em; text-wrap: balance; }
+.plate__head p { font-size: var(--fs-m); line-height: 1.5; color: #e2d6c2; }
+.plate__facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin: clamp(22px, 3.4vw, 40px) 0; border-block: 2px solid rgba(236, 192, 108, .5); }
+.plate__facts li { padding: clamp(16px, 2vw, 26px) clamp(14px, 2vw, 30px); }
+.plate__facts li + li { border-left: 1px solid rgba(236, 192, 108, .3); } .plate__facts li:first-child { padding-left: 0; }
+.plate__facts b, .bench h4 b { display: block; font-family: var(--font-display); font-weight: 400; color: var(--brass-lit); font-size: var(--d-6); line-height: .84; letter-spacing: .005em; font-variant-numeric: lining-nums; text-shadow: 0 -1px 0 rgba(0, 0, 0, .8), 0 1px 0 rgba(255, 240, 205, .25), 0 4px 7px rgba(0, 0, 0, .55); white-space: nowrap; }
+.plate__facts li > span { display: block; margin-top: 12px; font-size: var(--fs-m); line-height: 1.4; }
+.plate__bench { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(24px, 5vw, 76px); }
+.bench h4 { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; font-weight: var(--strong); font-size: var(--fs-l); }
+.bench h4 b { font-size: var(--d-4); }
+.bench__bars { display: grid; gap: 8px; margin: 14px 0 6px; }
+.bench__bars div { display: grid; grid-template-columns: 11em minmax(0, 1fr); align-items: center; gap: 12px; font-size: var(--fs-s); }
+.bench__bars dd { display: flex; align-items: center; gap: 10px; font-weight: var(--strong); font-size: var(--fs-m); font-variant-numeric: lining-nums tabular-nums; }
+.bench__bars dd::before { content: ""; flex: none; height: 14px; width: calc(var(--v) / 140 * (100% - 3.8em)); border-radius: 0 3px 3px 0; background: #9a9187; }
+.bench__bars .is-new dt { font-weight: var(--strong); } .bench__bars .is-new dd::before { background: var(--brass-lit); }
+.bench__note { font-size: var(--fs-s); font-style: italic; color: #d9ccb6; }
+.plate__fine { margin-top: 22px; max-width: 86ch; font-size: var(--fs-s); line-height: 1.5; color: #d9ccb6; }
+/* the bars grow from the previous model's mark when the plate comes into view */
+.js .plate[data-reveal] .is-new dd::before { width: calc(100 / 140 * (100% - 3.8em)); transition: width 1.1s .45s var(--ease-out); }
+.js .plate[data-reveal].is-shown .is-new dd::before { width: calc(var(--v) / 140 * (100% - 3.8em)); }
+
+/* the engraving */
+.defs { position: absolute; }
+.works { max-width: 1240px; margin-top: clamp(56px, 12vh, 130px); padding: clamp(22px, 3.4vw, 50px); background-color: #efe4ca; }
+.works::before { content: ""; position: absolute; inset: 11px; border: 3px double rgba(42, 29, 20, .55); pointer-events: none; }
+.works { position: relative; }
+.works__title { font-family: var(--font-display); font-weight: 400; font-size: var(--d-3); line-height: .95; letter-spacing: .01em; margin-bottom: clamp(10px, 2vw, 22px); text-wrap: balance; }
+.fig { display: block; width: 100%; height: auto; overflow: visible; color: var(--ink); }
+.e-line, .e-mid, .e-fine, .e-heavy, .e-roof, .e-smoke, .e-flow { fill: none; stroke: #2a1d14; stroke-linejoin: round; stroke-linecap: round; }
+.e-line { stroke-width: 1.7; } .e-mid { stroke-width: 1.15; } .e-fine { stroke-width: .7; } .e-heavy { stroke-width: 2.5; } .e-roof { stroke-width: 4.5; } .e-smoke { stroke-width: 1.3; stroke-dasharray: 1 4.5; opacity: .85; }
+.e-paper { fill: #f3e9d1; } .e-paper.e-line { stroke: #2a1d14; } .e-dot { fill: #2a1d14; } .e-dots { fill: none; stroke: #2a1d14; stroke-width: 2.6; stroke-linecap: round; } .e-dark { fill: #2a1d14; } .e-clear { fill: none; }
+.e-fire { fill: #e8a33d; stroke: #b2321e; stroke-width: 1.2; }
+.e-pipe { fill: none; stroke: #2a1d14; stroke-width: 6; }
+.e-t { font: var(--strong) 20px var(--font-text); fill: currentColor; } .e-s { font: 400 18px var(--font-text); fill: #2a1d14; }
+.e-sign { font: var(--strong) 18px var(--font-text); fill: #2a1d14; } .e-sign--l { font-size: 20px; } .e-sign--xs { font-size: 14px; } .e-big { font: 400 40px var(--font-display); letter-spacing: .05em; fill: #7d2016; }
+.e-draw { transition: opacity .35s; } .e-read { transition: opacity .35s, color .35s; } .e-flow { stroke: #b2321e; stroke-width: 5; opacity: 0; stroke-dasharray: 11 8; transition: opacity .3s; }
+/* a step chosen: its building keeps its full ink and gets its name in the red of the step; the others step back, but what is written on them and below them stays readable (4.5:1) */
+.works[data-step] .e-draw { opacity: .46; } .works[data-step] .e-read { opacity: .8; }
+.works[data-step="1"] [data-part="1"], .works[data-step="2"] [data-part="2"], .works[data-step="3"] [data-part="3"], .works[data-step="4"] [data-part="4"], .works[data-step="5"] [data-part="5"] { opacity: 1; color: var(--oxblood); }
+/* the question on its way: thirty steps a second are enough, each has the drawing painted again */
+.works[data-step] .e-flow { animation: flow 1s steps(30) infinite paused; }
+@keyframes flow { to { stroke-dashoffset: -19; } }
+/* the flywheel is a picture of its own on top of the drawing (content/engine.ts) */
+.drawn { position: relative; }
+.e-wheel { position: absolute; height: auto; overflow: visible; animation: wheel 9s linear infinite paused; }
+@keyframes wheel { to { transform: rotate(360deg); } }
+/* both only in sight, and not while the page rests */
+.works.is-seen :is(.e-wheel, .e-flow) { animation-play-state: running; } .is-resting .works.is-seen :is(.e-wheel, .e-flow) { animation-play-state: paused; }
+.works__steps { counter-reset: s; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: clamp(14px, 1.8vw, 28px); margin-top: clamp(18px, 2.4vw, 32px); }
+.works__steps li { counter-increment: s; }
+.works__step { position: relative; display: flex; align-items: center; gap: 10px; min-height: 48px; padding: 4px 0; border-bottom: 2px solid var(--ink); font-family: var(--font-display); font-weight: 400; font-size: var(--d-1); line-height: 1; letter-spacing: .015em; color: var(--ink); }
+.works__step b { font-weight: 400; }
+.works__step button { padding: 0; border: 0; background: none; font: inherit; letter-spacing: inherit; color: inherit; text-align: left; } .works__step button::after { content: ""; position: absolute; inset: 0; } .works__step button:focus-visible { box-shadow: none; } .works__step button:focus-visible::after { box-shadow: 0 0 0 3px #fbf3df, 0 0 0 6px var(--ink); }
+.works__part { display: none; }
+.works__step::before { content: counter(s); flex: none; display: grid; place-items: center; width: 32px; height: 32px; border: 1.5px solid var(--ink); border-radius: 50%; font-size: var(--d-0); transition: background .2s, color .2s; }
+.works__step:has(button:hover)::before, .works__step:has([aria-pressed="true"])::before { background: var(--oxblood); border-color: var(--oxblood); color: #fbf3df; } .works__step:has([aria-pressed="true"]) { border-color: var(--oxblood); color: var(--oxblood); }
+.works__steps p { margin-top: 10px; font-size: var(--fs-b); line-height: 1.48; }
+/* No room to read the long drawing: every step brings its own part of it, on one ground line, and the question is followed
+   sideways from building to building. The whole drawing stays a tap away. */
+@media (max-width: 1000px) {
+  .plate { padding-block: 48px 46px; }                                            /* clear of the rivets, which sit over the margin here */
+  .plate__head { grid-template-columns: minmax(0, 1fr); } .bench__bars div { grid-template-columns: minmax(0, 1fr); gap: 1px; }
+  .works { display: flex; flex-direction: column; } .works__fig { order: 1; margin-top: 18px; } .works__fig > .drawn { display: none; } .works .sheet { order: 2; }
+  .works__steps { grid: auto auto 1fr / auto-flow 46%; gap: 0; margin-inline: calc(-1 * clamp(22px, 3.4vw, 50px) + 14px); padding: 0 clamp(8px, 2vw, 30px); overflow: auto hidden; scroll-snap-type: x mandatory; scrollbar-width: thin; scrollbar-color: rgba(42, 29, 20, .5) transparent; overscroll-behavior-x: contain; }
+  .works__steps li { display: grid; grid-row: 1 / -1; grid-template-rows: subgrid; scroll-snap-align: center; }
+  .works__part { display: block; width: 100%; height: auto; align-self: end; } .works__step { margin: 12px 14px 0; } .works__steps p { margin: 10px 14px 16px; }
+}
+@media (max-aspect-ratio: 1) { .chapter--engine .chapter__card { margin-bottom: 40vh; } }
+@media (max-width: 720px) {
+  .chapter--engine .chapter__card { margin-bottom: 46vh; }
+  .works__steps { grid-auto-columns: 86%; }
+  .plate { padding: 44px 22px 42px; } .plate__head p { font-size: var(--fs-b); line-height: 1.45; }
+  .plate__facts, .plate__bench { grid-template-columns: minmax(0, 1fr); } .plate__facts { margin: 18px 0; } .plate__bench { gap: 20px; }
+  .plate__facts li, .plate__facts li:first-child { display: grid; grid-template-columns: 6.7rem minmax(0, 1fr); align-items: center; gap: 12px; padding: 12px 0; } .plate__facts li + li { border-left: 0; border-top: 1px solid rgba(236, 192, 108, .3); }
+  .plate__facts b { font-size: var(--d-4); line-height: .95; } .plate__facts li > span { margin: 0; font-size: var(--fs-b); line-height: 1.35; }
+  .bench h4 { gap: 2px 12px; } .bench h4 b { font-size: var(--d-5); } .bench__bars { margin: 10px 0 4px; } .plate__fine { margin-top: 16px; }
+  .works { padding: 26px 22px; margin-top: 56px; }
+}
+/* wide screens show the drawing at reading size already */
+@media (min-width: 1200px) { .works .enlarge { display: none; } }
+/* the narrowest phones: the figure above its words, so the model's name keeps its line */
+@media (max-width: 389px) { .plate__facts li, .plate__facts li:first-child { grid-template-columns: minmax(0, 1fr); gap: 4px; } }

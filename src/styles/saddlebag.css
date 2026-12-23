@@ -1,0 +1,44 @@
+/* ------------------------------------------------------------------ */
+/* Chapter VI: a leather tool roll, and the papers behind it.          */
+/* ------------------------------------------------------------------ */
+/* the hammer on the half-mended fence has the picture to itself before the roll comes up */
+.chapter--kit .chapter__card { margin-bottom: clamp(60px, 34vh, 380px); }
+.roll {
+  --hide: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='320' height='320'><filter id='l' x='0' y='0' width='100%' height='100%'><feTurbulence type='turbulence' baseFrequency='.055 .07' numOctaves='4' seed='21' stitchTiles='stitch'/><feDiffuseLighting surfaceScale='2.1' lighting-color='%23a5673a'><feDistantLight azimuth='225' elevation='58'/></feDiffuseLighting></filter><rect width='100%' height='100%' filter='url(%23l)'/></svg>");
+  --thread: rgba(247, 218, 164, .85);
+  position: relative; max-width: 1260px; padding: clamp(26px, 3.4vw, 50px) clamp(20px, 3.2vw, 48px); color: #fbeed6; border-radius: 26px 26px 40px 40px;
+  background: radial-gradient(120% 100% at 30% 0%, rgba(255, 196, 120, .16), transparent 55%), linear-gradient(180deg, rgba(38, 16, 6, .5), rgba(28, 11, 4, .68)), var(--hide) #6b3c1e;
+  box-shadow: inset 0 2px 0 rgba(255, 214, 150, .28), inset 0 -10px 26px rgba(12, 4, 0, .6), 0 4px 0 -1px #2c1408, 0 40px 50px -22px rgba(10, 2, 8, .9);
+}
+.roll::before { content: ""; position: absolute; inset: 11px; border: 2px dashed var(--thread); border-radius: 18px 18px 31px 31px; opacity: .75; pointer-events: none; }
+.roll__title { font-family: var(--font-display); font-weight: 400; font-size: var(--d-3); line-height: .95; letter-spacing: .012em; text-shadow: 0 -1px 0 rgba(0, 0, 0, .7), 0 1px 0 rgba(255, 214, 150, .25); text-wrap: balance; }
+.roll__pockets { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(16px, 2vw, 28px); margin-top: clamp(26px, 3vw, 40px); }
+.pocket { position: relative; padding: 38px 22px 20px; border-radius: 5px 5px 20px 20px; background: linear-gradient(180deg, rgba(14, 5, 1, .55), rgba(255, 196, 120, .05) 26px, rgba(20, 8, 2, .12) 70%, rgba(12, 4, 0, .34)), var(--hide) 60px 40px, #6b3c1e; background-blend-mode: normal, multiply, normal; box-shadow: inset 0 3px 7px rgba(8, 2, 0, .85), 0 1px 0 rgba(255, 214, 150, .24), 0 12px 16px -8px rgba(8, 2, 0, .75); }
+.pocket::before { content: ""; position: absolute; inset: 7px; border: 1.7px dashed var(--thread); border-top: 0; border-radius: 0 0 14px 14px; opacity: .8; pointer-events: none; }
+.pocket h4 { position: absolute; top: -13px; left: 16px; max-width: calc(100% - 32px); padding: 7px 16px 6px; font-family: var(--font-display); font-weight: 400; font-size: var(--d-1); line-height: 1; letter-spacing: .015em; color: var(--ink); background: var(--fibres), linear-gradient(180deg, #f1e3bf, #dcc794); box-shadow: 0 3px 5px rgba(8, 2, 0, .6); rotate: -.7deg; }
+.pocket:nth-child(even) h4 { rotate: .6deg; }
+.pocket li { padding: 9px 2px; font-size: var(--fs-b); line-height: 1.42; text-shadow: 0 1px 1px rgba(0, 0, 0, .55); } .pocket li + li { border-top: 1px solid rgba(247, 218, 164, .22); }
+.pocket a { display: table; padding: 3px 0; font-size: var(--fs-s); font-style: italic; color: #ffd28c; text-underline-offset: .2em; text-decoration-color: rgba(255, 210, 140, .5); } .pocket a:hover { color: #fff; text-decoration-color: currentColor; }
+.roll__also { max-width: 104ch; margin: clamp(20px, 2.4vw, 30px) 0 2px; font-size: var(--fs-b); line-height: 1.5; } .roll__also strong { font-weight: var(--strong); }
+
+.papers { max-width: 1260px; margin-top: clamp(44px, 9vh, 90px); }
+.papers__title { font-family: var(--font-display); font-weight: 400; font-size: var(--d-3); line-height: 1; letter-spacing: .012em; margin-bottom: 16px; }
+.papers ul { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(14px, 1.6vw, 24px); }
+/* engine-turned borders, as on bonds and share certificates */
+.cert { --guilloche: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='24' height='14'><g fill='none' stroke='%23586b4e' stroke-width='.8'><path d='M0 7c3-9 9-9 12 0s9 9 12 0'/><path d='M0 7c3 9 9 9 12 0s9-9 12 0'/><path d='M0 7c3-4 9-4 12 0s9 4 12 0'/><path d='M0 7c3 4 9 4 12 0s9-4 12 0'/></g></svg>"); display: flex; padding: 15px; color: var(--ink); background: var(--guilloche) 0 0 / 24px 14px, #e9e0c4; box-shadow: 0 1px 0 #fff inset, 0 24px 26px -16px rgba(8, 2, 6, .85), 0 3px 8px rgba(8, 2, 6, .4); rotate: var(--t, 0deg); }
+.cert:nth-child(1) { --t: -.8deg; } .cert:nth-child(2) { --t: .7deg; } .cert:nth-child(3) { --t: -.4deg; } .cert:nth-child(4) { --t: .9deg; }
+.cert > div { flex: 1; display: flex; flex-direction: column; padding: 20px 18px 16px; text-align: center; background: var(--fibres), radial-gradient(90% 90% at 50% 30%, #fbf5e2, #efe5c9); box-shadow: 0 0 0 1px #586b4e, inset 0 0 0 4px #f6eed7, inset 0 0 0 5px rgba(88, 107, 78, .6); }
+.cert h4 { font-family: var(--font-display); font-weight: 400; font-size: var(--d-n); line-height: 1; letter-spacing: .012em; text-wrap: balance; } .cert p { margin-top: 8px; font-size: var(--fs-b); line-height: 1.4; } .cert .cert__by { margin-top: 5px; font-style: italic; } .cert .cert__link { margin-top: auto; padding-top: 6px; font-weight: var(--strong); font-size: var(--fs-s); } .cert__link a { display: inline-block; padding: 10px 0; color: var(--ink); text-underline-offset: .2em; }
+
+@media (max-width: 1000px) { .roll__pockets, .papers ul { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+/* a tool roll unrolls sideways */
+@media (max-width: 660px) {
+  .chapter--kit .chapter__card { margin-bottom: 42vh; }
+  .roll { margin-inline: calc(var(--gutter) * -.4); padding: 28px 0 26px; } .roll__title, .roll__also { padding-inline: 24px; }
+  .roll__pockets { grid: auto / auto-flow 76%; gap: 14px; margin: 10px 13px 0; padding: 16px 12px 14px; overflow: auto hidden; scroll-snap-type: x proximity; scrollbar-width: none; overscroll-behavior-x: contain; } .roll__pockets::-webkit-scrollbar { display: none; }
+  .pocket { padding: 32px 18px 14px; scroll-snap-align: center; } .pocket li { padding: 7px 0; } .pocket h4 { left: 12px; font-size: var(--d-1); } .roll__also { margin-top: 14px; font-size: var(--fs-b); line-height: 1.45; }
+  .papers { margin-top: 48px; } .papers ul { gap: 12px 10px; } .cert { padding: 7px; } .cert > div { padding: 12px 8px 4px; } .cert h4 { font-size: var(--d-1); } .cert p { margin-top: 5px; font-size: var(--fs-s); line-height: 1.3; } .cert .cert__by { margin-top: 3px; } .cert .cert__link { font-size: var(--fs-s); line-height: 1.3; }
+}
+/* fingers need more room than the words give them */
+@media (pointer: coarse) { .pocket a { position: relative; } .pocket a::after { content: ""; position: absolute; inset: -8px -8px; } }
+@media (max-width: 374px) { .roll__pockets { grid-auto-columns: 86%; } .pocket h4 { left: 8px; font-size: var(--d-0); padding-inline: 12px; white-space: nowrap; } }

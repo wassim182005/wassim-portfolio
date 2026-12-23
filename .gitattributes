@@ -1,0 +1,10 @@
+* text=auto eol=lf
+
+# never touch the inside of these
+*.avif binary
+*.webp binary
+*.jpg binary
+*.png binary
+*.bin binary
+*.pdf binary
+*.woff2 binary

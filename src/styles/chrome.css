@@ -1,0 +1,168 @@
+/* The screen: stills of the ride on a gradient of their own colours, then the live landscape over them.
+   As tall as a phone's screen without the browser's own bars: those come and go while the page moves, and the picture must not jump with them */
+.backdrop, .world { position: fixed; top: 0; left: 0; width: 100%; height: 100%; height: 100lvh; }
+.backdrop {
+  z-index: 0; overflow: hidden;
+  background: linear-gradient(180deg, var(--sky-top, #35425b) 0%, var(--sky-mid, #ac8473) 28%, var(--sky-low, #a4765c) 48%, var(--sky-ground, #7a4f3a) 56%);
+}
+.still { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.world { z-index: 1; opacity: 0; transition: opacity 1.4s ease; }
+.world.is-live { opacity: 1; }
+main, .credits { position: relative; z-index: 3; overflow-x: clip; }
+html.cinema main, html.cinema .credits, html.cinema .band, html.cinema .skip { visibility: hidden; }
+
+/* Letterbox bands */
+.band {
+  position: fixed; left: 0; right: 0; z-index: 20;
+  height: var(--band); background: var(--black);
+  transition: height .7s var(--ease-out);
+}
+.band--top {
+  --side: clamp(14px, 3vw, 32px);
+  top: 0; display: flex; align-items: center; gap: 16px;
+  padding: env(safe-area-inset-top) max(var(--side), env(safe-area-inset-right)) 0 max(var(--side), env(safe-area-inset-left));
+}
+.band--bottom { bottom: 0; display: flex; align-items: center; justify-content: center; padding: 0 24px env(safe-area-inset-bottom); }
+
+.wordmark {
+  font-family: var(--font-display); font-size: var(--d-n); line-height: 1; letter-spacing: .02em;
+  text-decoration: none; color: var(--bone); padding: 6px 2px;
+}
+
+/* Chapter navigation. The numerals never move: names hang below the band, out of the layout, so nothing steps aside
+   under a pointer. The name of the chapter one is in stands in a place of its own. */
+.chapters { position: relative; }
+.chapters__now { margin-left: auto; width: 13em; text-align: right; white-space: nowrap; font-size: var(--fs-s); font-style: italic; color: var(--bone-2); }
+.chapters__toggle { display: none; }
+.chapters__list { display: flex; }
+.chapters__list a {
+  position: relative; display: grid; place-items: center; width: 42px; height: 44px;
+  text-decoration: none; color: var(--bone-3); border-radius: 2px; transition: color .15s;
+}
+.chapters__n { font-family: var(--font-display); font-size: var(--d-0); line-height: 1; letter-spacing: .04em; }
+.chapters__list a::after { content: ""; position: absolute; left: 11px; right: 11px; bottom: 6px; height: 2px; background: currentColor; transform: scaleX(0); transition: transform .25s var(--ease-out); }
+.chapters__list a:hover, .chapters__list a:focus-visible { color: var(--bone); }
+.chapters__list a[aria-current="true"] { color: var(--ember-2); } .chapters__list a[aria-current="true"]::after { transform: none; }
+.chapters__t, .tag {
+  position: absolute; z-index: 2; top: calc(100% + 11px); left: 50%; padding: 5px 12px 6px; white-space: nowrap; pointer-events: none;
+  font-size: var(--fs-s); line-height: 1.3; color: var(--bone); background: var(--black); border: 1px solid rgba(242, 233, 216, .28); border-radius: 2px;
+  opacity: 0; transform: translate(-50%, -5px); transition: opacity .14s, transform .2s var(--ease-out);
+}
+:is(.chapters__list a, .sound--picture):is(:hover, :focus-visible) > :is(.chapters__t, .tag) { opacity: 1; transform: translate(-50%, 0); }
+
+.dial { width: 64px; height: 36px; flex: none; }
+.dial svg { width: 64px; height: 36px; overflow: visible; }
+.dial__arc { fill: none; stroke: rgba(242, 233, 216, .28); stroke-width: 1; stroke-dasharray: 2 3; }
+.dial__ground { stroke: rgba(242, 233, 216, .45); stroke-width: 1; }
+.dial__sun { fill: var(--ember-2); filter: drop-shadow(0 0 4px rgba(255, 179, 107, .9)); transition: fill .6s; }
+.dial.is-night .dial__sun { fill: var(--bone); filter: drop-shadow(0 0 4px rgba(242, 233, 216, .7)); }
+
+.band__tools { display: flex; align-items: center; gap: 6px; }
+.band__link {
+  display: inline-flex; align-items: center; height: 40px; padding: 0 12px;
+  color: var(--bone); text-decoration: none; font-size: var(--fs-s); font-weight: var(--strong);
+  border: 1px solid rgba(242, 233, 216, .35); border-radius: 2px;
+}
+.band__link:hover { border-color: var(--bone); }
+.band__link--sun { background: var(--ember); border-color: var(--ember); color: #1a0e06; }
+.band__link--sun:hover { background: var(--ember-2); border-color: var(--ember-2); }
+.chapters__extra { display: none; }
+.sound--picture { position: relative; width: 44px; padding: 0; justify-content: center; } .sound--picture .tag { left: auto; right: 0; transform: translate(0, -5px); } .sound--picture:is(:hover, :focus-visible) > .tag { transform: none; }
+.sound--picture[aria-expanded="true"] { color: var(--ember-2); } .sound--picture[aria-expanded="true"] > .tag { opacity: 0; }
+.scenery { width: 24px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linejoin: round; }
+
+/* how the landscape is shown */
+.picture {
+  position: absolute; z-index: 3; top: calc(100% + 8px); right: clamp(8px, 2vw, 24px); width: min(360px, calc(100vw - 16px)); padding: 16px 18px 14px;
+  background: #050405; border: 1px solid rgba(242, 233, 216, .24); border-radius: 3px; box-shadow: 0 20px 40px -10px rgba(0, 0, 0, .8);
+}
+.picture[hidden] { display: none; }
+.picture__title { font-family: var(--font-display); font-size: var(--d-1); line-height: 1; letter-spacing: .015em; margin-bottom: 8px; }
+.picture fieldset { margin: 0; padding: 0; border: 0; }
+.picture label { display: grid; grid-template-columns: 24px minmax(0, 1fr); column-gap: 10px; align-items: center; min-height: 58px; padding: 7px 6px; border-top: 1px solid rgba(242, 233, 216, .16); cursor: pointer; }
+.picture input { appearance: none; grid-row: 1 / 3; width: 20px; height: 20px; margin: 0; border: 1.5px solid var(--bone-2); border-radius: 50%; }
+.picture input:checked { border-color: var(--ember-2); background: radial-gradient(circle, var(--ember-2) 0 4.8px, transparent 5.4px); }
+.picture input:focus-visible { border-radius: 50%; }
+.picture b { font-weight: var(--strong); font-size: var(--fs-m); line-height: 1.25; } .picture label span { grid-column: 2; font-size: var(--fs-s); line-height: 1.35; color: var(--bone-2); }
+.picture__now { padding: 10px 6px 0; border-top: 1px solid rgba(242, 233, 216, .16); font-size: var(--fs-s); line-height: 1.4; font-style: italic; color: var(--bone-2); }
+.picture__close { display: block; margin: 10px 0 0 auto; min-height: 44px; padding: 0 18px; background: none; border: 1px solid rgba(242, 233, 216, .45); border-radius: 2px; font-size: var(--fs-s); font-weight: var(--strong); } .picture__close:hover { border-color: var(--bone); }
+.sound {
+  display: inline-flex; align-items: center; gap: 8px; height: 40px; padding: 0 10px;
+  background: none; border: 0; color: var(--bone-2); font-size: var(--fs-s); min-width: 0;
+}
+.sound__label { white-space: nowrap; overflow: hidden; }
+.sound__icon { flex: none; width: 18px; height: 14px; display: inline-block; background:
+  linear-gradient(currentColor, currentColor) 0 9px / 2px 5px no-repeat,
+  linear-gradient(currentColor, currentColor) 5px 5px / 2px 9px no-repeat,
+  linear-gradient(currentColor, currentColor) 10px 7px / 2px 7px no-repeat,
+  linear-gradient(currentColor, currentColor) 15px 3px / 2px 11px no-repeat; opacity: .55; }
+.sound[aria-pressed="true"] { color: var(--ember-2); }
+.sound[aria-pressed="true"] .sound__icon { opacity: 1; animation: eq 1.2s ease-in-out infinite alternate; }
+.sound.is-loading .sound__icon { opacity: .8; animation: eq .5s ease-in-out infinite alternate; }
+@keyframes eq { to { transform: scaleY(.6); } }
+
+/* Subtitle track */
+.subtitle {
+  font-style: italic; font-size: var(--fs-m); color: var(--bone-2); text-align: center;
+  max-width: 70ch; line-height: 1.3; opacity: 0; transform: translateY(4px);
+  transition: opacity .5s, transform .5s var(--ease-out);
+}
+.subtitle.is-on { opacity: 1; transform: none; }
+
+/* where the names have no room beside the numerals, and where nothing can hover, the name shows for a moment as the chapter changes */
+@media (max-width: 1239px) { .chapters__now { display: none; } .chapters { margin-left: auto; } }
+@media (hover: none) and (min-width: 901px) { .chapters__list a:hover:not(:focus-visible) .chapters__t { opacity: 0; } }
+@media (min-width: 901px) and (max-width: 1239px), (hover: none) and (min-width: 901px) { .chapters__list a.is-told.is-told .chapters__t { opacity: 1; transform: translate(-50%, 0); } }
+@media (max-width: 1000px) { .dial { display: none; } }
+@media (max-width: 900px) {
+  .chapters__toggle {
+    display: inline-flex; align-items: center; height: 40px; padding: 0 12px; background: none;
+    border: 1px solid rgba(242, 233, 216, .35); border-radius: 2px; color: var(--bone); font-size: var(--fs-s); font-weight: var(--strong);
+  }
+  /* a sheet pinned inside the viewport: never off-screen, scrolls inside on short screens */
+  .chapters__list {
+    position: fixed; flex-direction: column; gap: 0;
+    top: calc(var(--band) + 8px);
+    right: max(8px, env(safe-area-inset-right)); left: auto;
+    width: min(340px, calc(100vw - 16px - env(safe-area-inset-left) - env(safe-area-inset-right)));
+    max-height: calc(100svh - var(--band) - env(safe-area-inset-bottom) - 16px);
+    overflow-y: auto; overscroll-behavior: contain;
+    background: #050405; border: 1px solid rgba(242, 233, 216, .2); padding: 6px; border-radius: 3px;
+    visibility: hidden; opacity: 0; transform: translateY(-6px); transition: opacity .2s, transform .2s, visibility 0s .2s;
+  }
+  .chapters__list a { display: flex; align-items: center; gap: 10px; width: auto; height: 44px; padding: 0 10px; flex: none; color: var(--bone-2); font-size: var(--fs-s); }
+  .chapters__list a::after { display: none; } .chapters__n { width: 30px; text-align: center; }
+  .chapters__list li { flex: none; }
+  .chapters__extra { display: block; } .chapters__extra:not(.chapters__extra + .chapters__extra) { border-top: 1px solid rgba(242, 233, 216, .18); margin-top: 6px; padding-top: 6px; }
+  .chapters__extra .sound { width: 100%; height: 44px; padding: 0 10px; gap: 10px; } .chapters__extra .scenery { width: 30px; height: 16px; } .chapters__extra .sound__icon { margin: 0 6px; }
+  .sound--band { display: none; }
+  .chapters__t { position: static; padding: 0; background: none; border: 0; color: inherit; opacity: 1 !important; transform: none !important; }
+  /* without JavaScript the toggle cannot work: show the chapters as a scrolling strip instead */
+  html:not(.js) .chapters__toggle { display: none; }
+  html:not(.js) .chapters__list {
+    visibility: visible; opacity: 1; transform: none; flex-direction: row; overflow-x: auto; overflow-y: hidden;
+    top: var(--band); left: 0; right: 0; width: auto; max-height: none; border-radius: 0; border-width: 1px 0;
+  }
+  html:not(.js) .chapters__list a { height: 40px; white-space: nowrap; }
+  html:not(.js) .chapters__extra { display: none; }
+  .chapters.is-open .chapters__list { visibility: visible; opacity: 1; transform: none; transition: opacity .2s, transform .2s; }
+  .dial { display: none; }
+  .band--bottom { display: none; }
+}
+@media (max-width: 480px) {
+  .band--top { gap: 8px; --side: 12px; }
+  .band__tools { gap: 6px; }
+  .band__link, .chapters__toggle { padding: 0 9px; font-size: .875rem; }
+}
+@media (max-width: 340px) {
+  .band--top { gap: 5px; --side: 9px; } .wordmark { font-size: 27px; padding-inline: 0; } .band__tools { gap: 5px; }
+  .band__link, .chapters__toggle { padding: 0 7px; }
+}
+/* without JavaScript there is no sound and no live landscape, and no switch that pretends otherwise */
+html:not(.js) :is(.sound, .chapters__now) { display: none; }
+
+/* a small sheet of every kind, drawn once before the first one rolls in (ui/samples.ts). At this strength it changes nothing on the glass, but it is drawn */
+.samples { position: fixed; z-index: 1; left: 0; top: 0; width: 210px; height: 170px; overflow: hidden; contain: strict; opacity: .0015; will-change: opacity; pointer-events: none; }
+.samples :not(svg, svg *) { position: absolute !important; left: 0 !important; top: 0 !important; width: 150px !important; height: 110px !important; min-height: 0 !important; max-width: none !important; margin: 0 !important; opacity: 1 !important; visibility: visible !important; animation: none !important; transition: none !important; }
+.samples > :not(svg) { left: 26px !important; top: 18px !important; } .samples .beat__pic { background: #000; }
+@media print { .samples { display: none; } }

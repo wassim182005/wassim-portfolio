@@ -1,0 +1,70 @@
+/* The one-page résumé: quiet, fast, printable. The same type as the film, none of the theatre.
+   Headings hang in the left margin, dates on the right, so a page can be scanned in a few seconds. */
+*, *::before, *::after { box-sizing: border-box; }
+body.ledger {
+  margin: 0; background: #fff; color: #1d1713;
+  font-family: var(--font-text); font-size: 1.0625rem; line-height: 1.5;
+  font-variant-numeric: lining-nums;
+  -webkit-font-smoothing: antialiased; -webkit-print-color-adjust: exact; print-color-adjust: exact;
+}
+.ledger a { color: inherit; text-decoration-color: rgba(143, 43, 30, .6); text-decoration-thickness: 1px; text-underline-offset: .18em; }
+.ledger a:hover { color: var(--oxblood); }
+.ledger :focus-visible { outline: 2px solid var(--oxblood); outline-offset: 2px; border-radius: 2px; }
+.skip { position: absolute; left: 12px; top: -60px; background: #1d1713; color: #fff !important; padding: 10px 16px; z-index: 10; }
+.skip:focus { top: 12px; }
+.visually-hidden { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+.lg-nav { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 26px; max-width: 980px; margin: 0 auto; padding: 14px 28px; }
+.lg-nav a { display: inline-flex; align-items: center; min-height: 44px; }
+.lg-print { font: inherit; font-weight: 600; background: #1d1713; color: #fff; border: 0; padding: 10px 18px; border-radius: 2px; cursor: pointer; min-height: 44px; }
+.lg-print:hover { background: var(--oxblood); }
+
+.lg { max-width: 980px; margin: 0 auto; padding: 10px 28px 72px; }
+.lg :is(h1, h2, h3, p, ul, dl, dd) { margin: 0; }
+.lg ul { padding: 0; list-style: none; }
+
+.lg-head { border-bottom: 3px double #1d1713; padding-bottom: 14px; }
+.lg-head h1 { font-family: var(--font-display); font-weight: 400; font-size: clamp(2.7rem, 7.4vw, 4.5rem); line-height: .92; text-transform: uppercase; letter-spacing: .008em; }
+.lg-role { font-size: 1.2rem; font-style: italic; margin: 6px 0 8px !important; color: #4a3c31; }
+.lg-contact { display: flex; flex-wrap: wrap; gap: 2px 26px; }
+
+.lg section { padding-top: 20px; }
+.lg h2 { font-family: var(--font-display); font-weight: 400; font-size: 1.7rem; line-height: 1; letter-spacing: .02em; color: var(--oxblood); margin-bottom: 8px; }
+.lg h3 { font-size: 1.1rem; line-height: 1.35; font-weight: 700; }
+.lg-meta { color: #5b4c40; }
+.lg-item + .lg-item { margin-top: 12px; }
+.lg-item li, .lg-list li { position: relative; padding-left: 1.05em; margin-top: 3px; }
+.lg-item li::before, .lg-list li::before { content: ''; position: absolute; left: .12em; top: .62em; width: .36em; height: .36em; background: var(--oxblood); transform: rotate(45deg); }
+.lg-skills { display: grid; gap: 5px; }
+.lg-skills dt { font-weight: 700; }
+.lg-note { margin-top: 18px !important; font-size: .95rem; color: #5b4c40; }
+
+@media (min-width: 721px), print {
+  .lg-print { margin-left: auto; }
+  .lg section { display: grid; grid-template-columns: 7.2rem minmax(0, 1fr); column-gap: 1.5rem; }
+  .lg section > * { grid-column: 2; }
+  .lg section > h2 { grid-column: 1; grid-row: 1 / span 9; }
+  .lg-item { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; column-gap: 1.5em; }
+  .lg-item ul { flex: 0 0 100%; }
+  .lg-skills div { display: grid; grid-template-columns: 8.2em minmax(0, 1fr); column-gap: .8em; }
+}
+
+/* One page, on A4 and on US Letter. The paper size is left to the printer dialog; tests/resume.mjs prints both. */
+@page { margin: 11mm 14mm 10mm; }
+@media print {
+  html { font-size: 9.5pt; }
+  body.ledger { font-size: 1rem; line-height: 1.34; }
+  .lg-nav, .skip, .visually-hidden { display: none; }
+  .lg { max-width: none; padding: 0; }
+  .lg-head { padding-bottom: 6pt; border-bottom-width: 2.2pt; }
+  .lg-head h1 { font-size: 31pt; }
+  .lg-role { font-size: 1.12rem; margin: 2pt 0 3pt !important; }
+  .lg-contact { gap: 0 14pt; }
+  .lg section { grid-template-columns: 6.6rem minmax(0, 1fr); column-gap: 1.1rem; padding-top: 8pt; break-inside: avoid; }
+  .lg h2 { font-size: 1.5rem; margin: 0; }
+  .lg h3 { font-size: 1.05rem; line-height: 1.3; }
+  .lg-item + .lg-item { margin-top: 4.5pt; }
+  .lg-item li, .lg-list li { margin-top: 1pt; }
+  .lg-skills { gap: 1pt; }
+  .lg-note { margin-top: 7pt !important; font-size: .92rem; }
+}

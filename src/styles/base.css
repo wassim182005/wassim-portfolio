@@ -1,0 +1,98 @@
+*, *::before, *::after { box-sizing: border-box; }
+html {
+  -webkit-text-size-adjust: 100%; text-size-adjust: 100%;
+  /* focused or targeted elements never end up behind the fixed cinematic bands */
+  scroll-padding-top: calc(var(--band) + 16px);
+  scroll-padding-bottom: calc(var(--band) + 16px);
+}
+body, h1, h2, h3, h4, p, figure, blockquote, dl, dd, ol, ul { margin: 0; }
+ol, ul { padding: 0; list-style: none; }
+p, li, dd, figcaption { text-wrap: pretty; }       /* no single word left on a last line */
+img, svg, canvas { display: block; max-width: 100%; }
+button, input, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+a { color: inherit; }
+
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-stopped { overflow: hidden; }
+
+body {
+  background: var(--night);
+  color: var(--bone);
+  font-family: var(--font-text);
+  font-size: var(--fs-m);
+  line-height: 1.6;
+  font-optical-sizing: auto;
+  font-kerning: normal;
+  font-variant-numeric: oldstyle-nums proportional-nums;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+@media (min-width: 900px) { body { font-size: var(--fs-l); } }
+/* Firefox takes no second face for a word whose first one is still on its way, not even one the device has already. A sign the
+   first one does not know makes it do so before the opening is laid out (the stand-ins in tokens.css). */
+@supports (-moz-appearance: none) {
+  html::before, body::before, main::before, body::after { content: "\221E"; display: block; height: 0; overflow: hidden; visibility: hidden; }
+  html::before { font-family: var(--font-display); } body::before { font-weight: var(--strong); } body::after { font-style: italic; }
+}
+
+:focus-visible { outline: none; box-shadow: var(--focus); border-radius: 3px; }
+/* headings take focus after a jump so reading continues there; they are not controls and need no ring */
+h1:focus-visible, h2:focus-visible, h3:focus-visible, h4:focus-visible { box-shadow: none; }
+
+/* light ink on a landscape: a soft seat of shadow that follows the letters, as film titles have. The landscape itself
+   is held back around them by the film pass (ui/legibility.ts). */
+[data-nd] { text-shadow: 0 0 2px rgba(20, 9, 3, .8), 0 0 9px rgba(20, 9, 3, .55), 0 1px 24px rgba(20, 9, 3, .55); }
+[data-nd="title"] { text-shadow: 0 .012em .03em rgba(20, 9, 3, .55), 0 .02em .14em rgba(20, 9, 3, .42), 0 .05em .5em rgba(20, 9, 3, .4); }
+
+.nb { white-space: nowrap; }
+.visually-hidden {
+  position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+
+.skip {
+  position: fixed; left: max(12px, env(safe-area-inset-left)); top: max(12px, env(safe-area-inset-top)); z-index: 100; transform: translateY(calc(-100% - 16px - env(safe-area-inset-top, 0px)));          /* out of sight at any text size */
+  background: var(--bone); color: var(--ink); padding: 10px 16px; border-radius: 3px;
+  font-size: var(--fs-m); font-weight: var(--strong); text-decoration: none;          /* the size of the buttons in the opening, here and below */
+}
+.skip:focus { transform: none; }
+
+/* Buttons: plain verbs, one weight of emphasis per context */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: .5em;
+  min-height: 48px; padding: 12px 22px;
+  font-family: var(--font-text); font-size: var(--fs-m); font-weight: var(--strong); line-height: 1.2;
+  color: var(--bone); text-decoration: none; text-shadow: none;
+  background: rgba(20, 11, 7, .56);
+  border: 1px solid rgba(242, 233, 216, .55); border-radius: 2px;
+  backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+  transition: background .25s, border-color .25s, color .25s, transform .25s var(--ease-out);
+}
+.btn:hover { background: rgba(242, 233, 216, .14); border-color: var(--bone); }
+.btn:active { transform: translateY(1px); }
+.btn--sun { background: var(--ember); border-color: var(--ember); color: #1a0e06; }
+.btn--sun:hover { background: var(--ember-2); border-color: var(--ember-2); }
+.btn--ink { color: var(--paper); background: var(--ink); border-color: var(--ink); backdrop-filter: none; }
+.btn--ink:hover { background: var(--oxblood-2); border-color: var(--oxblood-2); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; scroll-behavior: auto !important; }
+}
+
+/* Windows' high-contrast mode paints every paper black or white. Drawings keep their own, the chosen step and card stay marked,
+   and the plate the system lays behind big type hides no small line next to it. */
+@media (forced-colors: active) {
+  .fig, .art { forced-color-adjust: none; padding: 22px 14px 12px; background: #efe3c4; }
+  .drawn { border: solid #efe3c4; border-width: 22px 14px 12px; forced-color-adjust: none; } .drawn .fig { padding: 0; }      /* the wheel is placed by the edges of the drawing */
+  .art--portal { background: #1d4672; } .art--rosette, .art--cctv { padding: 0; background: none; }
+  .chapter__num { position: relative; z-index: 1; }
+  .works__step:has([aria-pressed="true"]) { outline: 2px solid Highlight; outline-offset: 5px; }
+  .card__face { border: 1px solid CanvasText; }
+  .card[aria-selected="true"] .card__face { outline: 3px solid Highlight; }
+}
+
+/* controls that only work with the bundle */
+html:not(.js) .copy, html:not(.js) .ig__load { display: none; }

@@ -1,0 +1,92 @@
+/*
+ * Design tokens. The palette comes from the landscape at different hours, not from a theme kit:
+ *   bone      — sun-bleached bone, text on film
+ *   dune      — noon sand
+ *   ember     — campfire / low sun, the one warm accent
+ *   oxblood   — dried paint on posters and wax seals
+ *   felt      — the card table
+ *   ink       — iron-gall ink on paper props
+ *   paper     — the props themselves
+ *   night     — the sky after the epilogue
+ */
+:root {
+  --bone: #f2e9d8;
+  --bone-2: #d9cdb6;
+  --bone-3: #a89c86;
+  --dune: #d8bd8f;
+  --ember: #f08a3c;
+  --ember-2: #ffb36b;
+  --oxblood: #8f2b1e;
+  --oxblood-2: #6e1f15;
+  --brass: #b8955a;
+  --felt: #1d3a2d;
+  --felt-2: #10251b;
+  --wood: #4a2e1c;
+  --wood-2: #2b1a10;
+  --ink: #2a1d14;
+  --ink-2: #5a4636;
+  --paper: #ece1c8;
+  --paper-2: #e2d3b2;
+  --paper-3: #d4c099;
+  --night: #0b0a12;
+  --black: #000;
+
+  --font-display: 'League Gothic Variable', 'League Gothic', 'Display by Impact', 'Display by Arial', 'Display by Roboto', sans-serif;
+  --font-text: 'Newsreader Variable', Newsreader, 'Text by Georgia', 'Text by Noto', 'Text by Times', Georgia, serif;
+  --font-wood: 'Holtwood One SC', 'Rockwell Extra Bold', Georgia, serif;
+  --font-type: 'Special Elite', 'Courier New', monospace;
+
+  /* The type scale. To a browser every further size or weight is a font of its own, and each takes a slow phone 5 to 12 ms
+     before a word can be set in it. So there are five sizes for reading, six in the display face and one weight for emphasis;
+     only the chapter titles, the opening and the numbers inside drawings have a size of their own. */
+  --fs-s: .9375rem;                              /* 15: captions, sources, small labels */
+  --fs-b: 1.0625rem;                             /* 17: running text on cards and papers */
+  --fs-m: 1.125rem;                              /* 18 */
+  --fs-l: 1.25rem;                               /* 20 */
+  --fs-xl: 1.5rem;                               /* 24 */
+  --strong: 640;
+  --d-0: 1.3125rem;                              /* 21: numerals, names under small cards */
+  --d-1: clamp(1.55rem, 1.72vw, 1.75rem);        /* labels: a step, a pocket, the parts of a case */
+  --d-2: clamp(1.8rem, 2.6vw, 2.35rem);          /* small things: a paper on the line, a score sheet */
+  --d-3: clamp(2.2rem, 3.6vw, 3.25rem);          /* a note, a drawing, the tool roll */
+  --d-4: clamp(2.6rem, 4.6vw, 4.2rem);           /* a plate, a table of cards */
+  --d-5: clamp(2.9rem, 5.6vw, 5rem);             /* a case */
+  --d-6: clamp(3rem, 6vw, 6rem);                 /* a result */
+  --d-n: 1.875rem;                               /* 30: the name in the band, small figures */
+
+  /* what a phone's notch takes away is added to both: the band grows by it, and no margin ends under it on a phone held sideways */
+  --band: calc(56px + env(safe-area-inset-top, 0px));
+  --gutter: max(clamp(20px, 5vw, 72px), calc(env(safe-area-inset-left, 0px) + 12px), calc(env(safe-area-inset-right, 0px) + 12px));
+  --measure: 62ch;
+  --dp: 1px;                       /* one device pixel: printed lines fade over it, so they do not step on tilted paper */
+  --radius-paper: 2px;
+  --shadow-prop: 0 1px 0 rgba(255, 240, 210, .25) inset, 0 18px 40px -12px rgba(0, 0, 0, .55), 0 4px 10px rgba(0, 0, 0, .35);
+  --ease-out: cubic-bezier(.16, 1, .3, 1);
+  --focus: 0 0 0 2px var(--night), 0 0 0 4px var(--ember-2);
+}
+
+/* a registered length: a script that asks for it gets pixels, not the sum above (ui/nav.ts) */
+@property --band { syntax: '<length>'; inherits: true; initial-value: 56px; }
+
+/* Until the typefaces arrive over a slow line, the words stand in a face the device has already, scaled so that they are as
+   wide and as tall as they will be: nothing moves when the real one comes. size-adjust is the width of all the words of this
+   page in the real face over their width in the stand-in; the heights are those of the real face over size-adjust.
+   Georgia, Impact and Arial: Windows and Apple. Noto Serif and Roboto: Android. Times and Liberation: the rest. */
+@font-face { font-family: 'Text by Georgia'; src: local('Georgia'); size-adjust: 95.74%; ascent-override: 77.3%; descent-override: 28.2%; line-gap-override: 0%; }
+@font-face { font-family: 'Text by Georgia'; font-weight: 600 900; src: local('Georgia Bold'), local('Georgia-Bold'); size-adjust: 88.4%; ascent-override: 83.7%; descent-override: 30.5%; line-gap-override: 0%; }
+@font-face { font-family: 'Text by Georgia'; font-style: italic; src: local('Georgia Italic'), local('Georgia-Italic'); size-adjust: 88.42%; ascent-override: 83.7%; descent-override: 30.5%; line-gap-override: 0%; }
+@font-face { font-family: 'Text by Noto'; src: local('Noto Serif'), local('NotoSerif'), local('NotoSerif-Regular'); size-adjust: 89.29%; ascent-override: 82.9%; descent-override: 30.2%; line-gap-override: 0%; }
+@font-face { font-family: 'Text by Noto'; font-weight: 600 900; src: local('Noto Serif Bold'), local('NotoSerif-Bold'); size-adjust: 91.86%; ascent-override: 80.6%; descent-override: 29.4%; line-gap-override: 0%; }
+@font-face { font-family: 'Text by Noto'; font-style: italic; src: local('Noto Serif Italic'), local('NotoSerif-Italic'); size-adjust: 86.39%; ascent-override: 85.7%; descent-override: 31.3%; line-gap-override: 0%; }
+@font-face { font-family: 'Text by Times'; src: local('Times New Roman'), local('Liberation Serif'); size-adjust: 104.71%; ascent-override: 70.7%; descent-override: 25.8%; line-gap-override: 0%; }
+@font-face { font-family: 'Text by Times'; font-weight: 600 900; src: local('Times New Roman Bold'), local('Liberation Serif Bold'); size-adjust: 106.98%; ascent-override: 69.2%; descent-override: 25.2%; line-gap-override: 0%; }
+@font-face { font-family: 'Text by Times'; font-style: italic; src: local('Times New Roman Italic'), local('Liberation Serif Italic'); size-adjust: 98.78%; ascent-override: 74.9%; descent-override: 27.3%; line-gap-override: 0%; }
+@font-face { font-family: 'Display by Impact'; src: local('Impact'); size-adjust: 65.16%; ascent-override: 148.9%; descent-override: 35.3%; line-gap-override: 0%; }
+@font-face { font-family: 'Display by Arial'; src: local('Arial Bold'), local('Arial-BoldMT'), local('Liberation Sans Bold'); size-adjust: 54.41%; ascent-override: 178.3%; descent-override: 42.3%; line-gap-override: 0%; }
+@font-face { font-family: 'Display by Roboto'; src: local('Roboto'), local('Roboto-Regular'); size-adjust: 58.47%; ascent-override: 165.9%; descent-override: 39.3%; line-gap-override: 0%; }
+
+@media (min-resolution: 1.5dppx) { :root { --dp: .5px; } }
+@media (min-resolution: 2.5dppx) { :root { --dp: .3333px; } }
+@media (max-width: 640px) {
+  :root { --band: calc(52px + env(safe-area-inset-top, 0px)); }
+}

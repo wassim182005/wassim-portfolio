@@ -1,0 +1,96 @@
+/* ------------------------------------------------------------------ */
+/* Chapter II: six smaller jobs, pegged on a rope across the road.     */
+/* Each one is the thing it left behind, in its own material.          */
+/* ------------------------------------------------------------------ */
+.rope { position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(30px, 6vh, 72px) clamp(22px, 3vw, 48px); max-width: 1280px; align-items: start; }
+.rope__line { position: absolute; top: 0; height: 100%; max-width: none; overflow: visible; pointer-events: none; z-index: 1; }
+.rope__line { fill: none; stroke-linecap: round; }
+.peg { position: relative; z-index: 2; padding-top: 34px; transform: translateY(var(--drop, 0px)); }
+.peg__sway { position: relative; transform: rotate(var(--tilt, 0deg)); transform-origin: 50% 0; will-change: transform; }
+.peg__clips { position: absolute; z-index: 3; top: -22px; left: 18%; right: 18%; display: flex; justify-content: space-between; pointer-events: none; }
+.peg__clip { width: 19px; height: 54px; filter: drop-shadow(1px 3px 2px rgba(20, 10, 4, .45)); }
+.peg:has(.thing--aicamp) .peg__clips { justify-content: center; top: -30px; } .peg:has(.thing--aicamp) .peg__clip + .peg__clip { display: none; }
+.peg__clip:nth-child(1) { transform: rotate(-3deg); } .peg__clip:nth-child(2) { transform: rotate(2deg); }
+
+.thing { position: relative; color: var(--ink); box-shadow: 0 1px 0 rgba(255, 250, 235, .35) inset, 0 26px 34px -18px rgba(24, 10, 2, .7), 0 5px 12px rgba(24, 10, 2, .3); }
+.thing h3 { font-family: var(--font-display); font-weight: 400; font-size: var(--d-2); line-height: .96; letter-spacing: .012em; text-wrap: balance; }
+.thing__meta { font-style: italic; font-size: var(--fs-s); line-height: 1.4; }
+.thing__text { font-size: var(--fs-b); line-height: 1.5; }
+.thing__link { font-size: var(--fs-s); font-weight: var(--strong); }
+.thing__link a { display: inline-block; padding: 10px 0; text-underline-offset: .22em; text-decoration-thickness: 1px; }
+.thing__link a:hover { text-decoration-thickness: 2px; }
+.art { width: 100%; height: auto; overflow: visible; }
+.art text { font: italic 15px var(--font-text); }
+
+/* blueprint: Prussian blue, white line, everything about the job in the title block */
+.thing--portal {
+  color: #eaf2f8; padding: 40px 22px 22px;
+  background:
+    linear-gradient(90deg, transparent 49.7%, rgba(255, 255, 255, .13) 50%, transparent 50.5%), linear-gradient(0deg, transparent 61.8%, rgba(10, 24, 44, .35) 62%, transparent 62.5%),
+    radial-gradient(90% 60% at 20% 8%, rgba(118, 168, 208, .3), transparent 70%), radial-gradient(80% 60% at 96% 96%, rgba(8, 22, 44, .55), transparent 70%), var(--fibres), #20476f;
+}
+.art--portal { fill: none; stroke: #dbe9f4; stroke-width: 1.5; stroke-linejoin: round; }
+.art--portal .fine { stroke-width: .75; opacity: .75; } .art--portal .bold { stroke-width: 2.6; } .art--portal .dot { fill: #dbe9f4; stroke: none; }
+.art--portal text { fill: #eaf2f8; stroke: none; text-anchor: middle; }
+.titleblock { margin-top: 14px; border: 1.5px solid rgba(219, 233, 244, .85); }
+.titleblock > * { padding: 9px 12px; }
+.titleblock > * + * { border-top: 1px solid rgba(219, 233, 244, .6); }
+.titleblock .thing__meta { display: grid; grid-template-columns: 1fr auto; padding: 0; }
+.titleblock .thing__meta span { padding: 7px 12px; } .titleblock .thing__meta span + span { border-left: 1px solid rgba(219, 233, 244, .6); }
+
+/* a page of ruled school paper */
+.thing--quiz {
+  --sq: 26px; padding: 40px 20px 18px calc(var(--sq) * 2 + 12px); color: #1d2f6b;
+  background:
+    linear-gradient(90deg, transparent calc(var(--sq) * 2 - 1px - var(--dp) / 2), rgba(206, 66, 62, .75) calc(var(--sq) * 2 - 1px + var(--dp) / 2) calc(var(--sq) * 2 + .5px - var(--dp) / 2), transparent calc(var(--sq) * 2 + .5px + var(--dp) / 2)),
+    repeating-linear-gradient(0deg, transparent, rgba(106, 112, 190, .46) var(--dp) 1px, transparent calc(1px + var(--dp)) var(--sq)), repeating-linear-gradient(90deg, transparent, rgba(106, 112, 190, .34) var(--dp) 1px, transparent calc(1px + var(--dp)) var(--sq)),
+    repeating-linear-gradient(0deg, transparent, rgba(106, 112, 190, .2) var(--dp) 1px, transparent calc(1px + var(--dp)) calc(var(--sq) / 4)), var(--fibres), #f6f3e8;
+}
+.thing--quiz::before { content: ""; position: absolute; left: 11px; top: 0; bottom: 0; width: 11px; background: radial-gradient(circle, rgba(58, 36, 20, .78) 0 4.6px, transparent 5.2px) 50% 40px / 11px 130px repeat-y; }
+.thing--quiz .thing__meta { color: #87201a; margin-bottom: 8px; }
+.thing--quiz h3 { margin-top: 10px; } .thing--quiz .thing__text { margin-top: 8px; }
+.art--quiz { fill: none; stroke: #2440a0; stroke-width: 1.35; stroke-linecap: round; stroke-linejoin: round; margin-left: -8px; }
+.art--quiz .bold { stroke-width: 2.1; } .art--quiz .fine { stroke-width: 1; } .art--quiz .wash { fill: rgba(36, 64, 160, .16); }
+.art--quiz text { fill: #1d2f6b; stroke: none; font-size: 16px; }
+
+/* a printed railway timetable */
+.thing--client { padding: 0 0 18px; background: linear-gradient(180deg, transparent 80%, rgba(120, 70, 20, .16)), var(--fibres), var(--grain), #ead9a4; }
+.thing--client header { padding: 42px 20px 14px; background: #211711; color: #f3e6c0; }
+.thing--client header .thing__meta { color: #e6d6ac; margin-top: 5px; }
+.thing--client .thing__text { padding: 6px 20px 0; border-top: 3px double rgba(42, 29, 20, .75); margin: 8px 0 0; padding-top: 12px; }
+.art--time { padding: 12px 10px 0; } .art--time path { fill: none; }
+.art--time .grid path { stroke: rgba(42, 29, 20, .4); stroke-width: 1; } .art--time .month { font: 400 17px var(--font-display); letter-spacing: .04em; fill: var(--ink); }
+.art--time .name { font-size: 16px; fill: var(--ink); paint-order: stroke; stroke: #ead9a4; stroke-width: 5px; stroke-linejoin: round; }
+.art--time .run { stroke-width: 7; stroke-linecap: round; } .art--time .a { stroke: #8f2b1e; } .art--time .b { stroke: #1f4468; } .art--time .c { stroke: #6a5120; }
+.art--time .stop { fill: #f7ecc9; stroke: #211711; stroke-width: 2; }
+
+/* the rosette, with its card tied under it */
+.thing--aicamp { background: none; box-shadow: none; }
+.art--rosette { width: min(74%, 262px); margin: 0 auto; position: relative; z-index: 2; filter: drop-shadow(0 14px 12px rgba(24, 10, 2, .42)); }
+.art--rosette .place { font: 400 52px var(--font-display); fill: #7d2016; letter-spacing: .01em; }
+.thing--aicamp .card-tag { position: relative; margin-top: -112px; padding: 126px 24px 22px; text-align: center; background: var(--fibres), var(--grain), linear-gradient(180deg, #f3e8cc, #e4d2a8); box-shadow: 0 22px 30px -16px rgba(24, 10, 2, .7), 0 4px 10px rgba(24, 10, 2, .3); clip-path: polygon(22px 0, calc(100% - 22px) 0, 100% 22px, 100% 100%, 0 100%, 0 22px); }
+.thing--aicamp .thing__meta { margin: 5px 0 9px; color: var(--ink-2); }
+
+/* kraft board, two inks */
+.thing--swarm { padding: 46px 24px 16px; background: radial-gradient(120% 90% at 30% 0%, rgba(255, 226, 170, .2), transparent 60%), var(--fibres), var(--grain), #c39a66; }
+.thing--swarm::after { content: ""; position: absolute; inset: 9px; border: 1.5px dashed rgba(42, 24, 12, .5); pointer-events: none; }
+.thing--swarm .thing__meta { margin: 4px 0 8px; color: #3a2414; }
+.art--swarm { margin-top: 24px; fill: none; stroke: #2a180c; stroke-width: 1.7; stroke-linejoin: round; stroke-linecap: round; }
+.art--swarm .bold { stroke-width: 2.6; } .art--swarm .disc { fill: #f3e7cf; stroke-width: 2.2; } .art--swarm .paper { fill: #f8f0dd; } .art--swarm .code { stroke-width: 2.6; opacity: .6; } .art--swarm .mend { stroke: #a3301f; stroke-width: 3.4; }
+.art--swarm text { fill: #21130a; stroke: none; font-size: 17px; font-weight: var(--strong); }
+
+/* a still from the camera, printed with a white border */
+.thing--accident { padding: 16px 16px 12px; background: var(--fibres), linear-gradient(180deg, #f1efe8, #dedbd1); }
+.art--cctv { overflow: hidden; } .art--cctv .box { fill: none; stroke: #ff5a3c; stroke-width: 3; } .art--cctv .flag { fill: #ff5a3c; } .art--cctv .flagt { font: var(--strong) 14px var(--font-text); fill: #1b0b06; }
+.thing--accident .thing__body { padding: 14px 8px 0; }
+.thing--accident .thing__meta { margin: 4px 0 8px; color: var(--ink-2); }
+.scores { display: grid; grid-template-columns: repeat(3, auto); justify-content: space-between; gap: 10px; margin-top: 12px; padding-top: 10px; border-top: 2px solid var(--ink); }
+.scores div { display: flex; flex-direction: column; } .scores dt { order: 2; font-size: var(--fs-s); color: var(--ink-2); } .scores dd { font-family: var(--font-display); font-size: var(--d-n); line-height: 1; font-variant-numeric: lining-nums; }
+.thing__fine { font-size: var(--fs-s); font-style: italic; color: var(--ink-2); margin-top: 6px; }
+
+@media (max-width: 1080px) { .rope { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+/* on a phone the rope runs on past the edge, and the visitor walks along it */
+@media (max-width: 720px) {
+  .rope { grid: auto / auto-flow min(80vw, 330px); gap: 26px; margin: -6px calc(-1 * var(--gutter)) 0; padding: 40px var(--gutter) 46px; overflow: auto hidden; scroll-snap-type: x proximity; scrollbar-width: none; overscroll-behavior-x: contain; } .rope::-webkit-scrollbar { display: none; }
+  .peg { scroll-snap-align: center; }
+}
