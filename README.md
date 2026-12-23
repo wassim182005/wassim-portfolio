@@ -13,7 +13,7 @@ npm run build      # type check and production build into dist/
 npm run preview    # serve dist/ on http://localhost:4173
 ```
 
-Node 22.19 or newer. Vercel builds with Node 24.
+Node 22.19 or newer. Vercel builds with its newest long-term version, 26 at present; 24 and 25 give the same files, byte for byte.
 
 ## Publish it
 
